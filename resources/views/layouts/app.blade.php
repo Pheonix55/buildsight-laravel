@@ -115,8 +115,11 @@
                 margin-left: 68px;
             }
 
-            body.sidebar-collapsed #top-header {
+            /* body.sidebar-collapsed #top-header {
                 width: calc(100% - 68px);
+            } */
+            body.sidebar-collapsed #logout_span {
+                display: none;
             }
         }
 
@@ -469,57 +472,84 @@
 
 
             </div>
+            @superAdmin
+                {{-- Country Menu --}}
+                <div>
+                    <button onclick="toggleSubmenu('submenu-country', this)"
+                        class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-[#536c77] transition-all duration-150 text-[13.5px]">
 
-            {{-- Country Menu --}}
-            <div>
-                <button onclick="toggleSubmenu('submenu-country', this)"
-                    class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-[#536c77] transition-all duration-150 text-[13.5px]">
+                        <span class="material-symbols-outlined shrink-0">public</span>
 
-                    <span class="material-symbols-outlined shrink-0">public</span>
+                        <span class="nav-label flex-1 text-left">Country</span>
 
-                    <span class="nav-label flex-1 text-left">Country</span>
+                        <span class="material-symbols-outlined chevron nav-label" style="font-size:16px">
+                            expand_more
+                        </span>
+                    </button>
 
-                    <span class="material-symbols-outlined chevron nav-label" style="font-size:16px">
-                        expand_more
-                    </span>
-                </button>
+                    <div id="submenu-country" class="submenu ml-3 mt-0.5 pl-5 border-l-2 border-slate-100 space-y-0.5">
 
-                <div id="submenu-country" class="submenu ml-3 mt-0.5 pl-5 border-l-2 border-slate-100 space-y-0.5">
+                        {{-- Countries --}}
+                        <a href="{{ route('company.countries.index') }}"
+                            class="submenu-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-500 hover:text-[#536c77] hover:bg-slate-50 text-[12.5px] transition-all">
 
-                    {{-- Countries --}}
-                    <a href="{{ route('company.countries.index') }}"
-                        class="submenu-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-500 hover:text-[#536c77] hover:bg-slate-50 text-[12.5px] transition-all">
+                            <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span>
+                            Countries
+                        </a>
 
-                        <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span>
-                        Countries
-                    </a>
+                        {{-- Cities --}}
+                        <a href="{{ route('company.cities.index') }}"
+                            class="submenu-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-500 hover:text-[#536c77] hover:bg-slate-50 text-[12.5px] transition-all">
 
-                    {{-- Cities --}}
-                    <a href="{{ route('company.cities.index') }}"
-                        class="submenu-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-500 hover:text-[#536c77] hover:bg-slate-50 text-[12.5px] transition-all">
+                            <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span>
+                            Cities
+                        </a>
 
-                        <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span>
-                        Cities
-                    </a>
-
+                    </div>
                 </div>
-            </div>
+                {{-- Storage --}}
+                <div>
+                    <button onclick="toggleSubmenu('submenu-country-2', this)"
+                        class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-[#536c77] transition-all duration-150 text-[13.5px]">
 
-            {{-- Storage --}}
+                        <span class="material-symbols-outlined shrink-0">inventory_2</span>
+
+                        <span class="nav-label flex-1 text-left">Storage</span>
+
+                        <span class="material-symbols-outlined chevron nav-label" style="font-size:16px">
+                            expand_more
+                        </span>
+                    </button>
+
+                    <div id="submenu-country-2" class="submenu ml-3 mt-0.5 pl-5 border-l-2 border-slate-100 space-y-0.5">
+
+
+
+
+                        <a href="{{ route('admin.storage.create') }}"
+                            class="submenu-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-500 hover:text-[#536c77] hover:bg-slate-50 text-[12.5px]">
+
+                            <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span>
+                            Menu
+                        </a>
+
+                    </div>
+                </div>
+            @endsuperAdmin
             <div>
-                <button onclick="toggleSubmenu('submenu-country-2', this)"
+                <a href="{{ route('company.project.images.index') }}"
                     class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-[#536c77] transition-all duration-150 text-[13.5px]">
 
                     <span class="material-symbols-outlined shrink-0">inventory_2</span>
 
-                    <span class="nav-label flex-1 text-left">Storage</span>
+                    <span class="nav-label flex-1 text-left">Image Comparison</span>
 
                     <span class="material-symbols-outlined chevron nav-label" style="font-size:16px">
                         expand_more
                     </span>
-                </button>
+                </a>
 
-                <div id="submenu-country-2" class="submenu ml-3 mt-0.5 pl-5 border-l-2 border-slate-100 space-y-0.5">
+                {{-- <div id="submenu-country-2" class="submenu ml-3 mt-0.5 pl-5 border-l-2 border-slate-100 space-y-0.5">
 
 
 
@@ -530,9 +560,8 @@
                         Menu
                     </a>
 
-                </div>
+                </div> --}}
             </div>
-
 
 
             {{-- Payments --}}
@@ -610,15 +639,19 @@
                 <span class="material-symbols-outlined shrink-0">settings</span>
                 <span class="nav-label">Settings</span>
             </a>
+            
 
 
 
 
         </nav>
-
-
+        <div class="px-3 py-4 border-t border-slate-100 shrink-0" id="dev">
+            <a href="https://burgeon-grp.com/" class="border-t border-slate-200 px-6 py-4 text-[14px] text-slate-600">
+                Developed by <span class="text-[#155dfc]">Burgeon</span></a>
+        </div>
         {{-- New Appointment CTA --}}
         <div class="px-3 py-4 border-t border-slate-100 shrink-0">
+
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
 
@@ -631,7 +664,7 @@
                         logout
                     </span>
 
-                    <span>
+                    <span id="logout_span">
                         Logout
                     </span>
                 </button>
@@ -733,16 +766,18 @@
            {{-- FOOTER --}}
     {{-- <footer
             class="border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-2 px-6 py-4 text-[11px] text-slate-400">
-            <p>© 2024 Aura Aesthetics Clinic. Professional Edition.</p>
+            <p>© <span id="currentyear"></span> {{ config('app.name') }}</p>
             <div class="flex gap-4">
-                <a class="hover:text-[#536c77] underline transition-all" href="#">Support</a>
+                {{-- <a class="hover:text-[#536c77] underline transition-all" href="#">Support</a>
                 <a class="hover:text-[#536c77] underline transition-all" href="#">Privacy Policy</a>
-                <a class="hover:text-[#536c77] underline transition-all" href="#">User Guide</a>
+                <a class="hover:text-[#536c77] underline transition-all" href="#">User Guide</a> --}}
             </div>
         </footer>--}}
 
     </main>
-
+    <script>
+        document.getElementById('currentyear').textContent = new Date().getFullYear();
+    </script>
     <script>
         // ── Date display ──
         const dateEl = document.getElementById('current-date');

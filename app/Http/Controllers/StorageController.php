@@ -4,7 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-
+use App\Models\Storage as StorageTable;
+use Illuminate\Support\Facades\Storage;
 class StorageController extends Controller
 {
     /**
@@ -21,7 +22,8 @@ class StorageController extends Controller
      */
     public function create()
     {
-        return view('storage.create');
+        $storage = StorageTable::first();
+        return view('storage.create', compact('storage'));
     }
 
     /**
@@ -31,22 +33,24 @@ class StorageController extends Controller
     {
         // Validation
         $request->validate([
-            'username' => 'nullable|string',
-            'password' => 'nullable|string',
-            'path' => 'nullable|string',
+            'ip' => 'required|string|ip',
+            'server_name' => 'nullable|required|string',
+            'username' => 'required|string',
+            'password' => 'required|string',
+            'path' => 'required|string',
         ]);
-
-        DB::table('storage')->insert([
-            'ip' => $this->getUserIP(),
-            'server' => $this->getServerURL(),
+        $storage = StorageTable::create([
+            'ip' => $request->ip,
+            'server' => $request->server_name,
             'username' => $request->username,
             'password' => $request->password,
             'path' => $request->path,
             'created_at' => now(),
             'updated_at' => now(),
         ]);
+        // dd($request->all(), $storage);
 
-        return redirect()->route('admin.storage.index')
+        return redirect()->route('admin.storage.create')
             ->with('success', 'Record added successfully');
     }
 
@@ -60,16 +64,16 @@ class StorageController extends Controller
     }
 
     public function show($id)
-{
-    $data = DB::table('storage')->where('id', $id)->first();
+    {
+        $data = DB::table('storage')->where('id', $id)->first();
 
-    if (!$data) {
-        return redirect()->route('admin.storage.index')
-            ->with('error', 'Record not found');
+        if (!$data) {
+            return redirect()->route('admin.storage.index')
+                ->with('error', 'Record not found');
+        }
+
+        return view('storage.show', compact('data'));
     }
-
-    return view('storage.show', compact('data'));
-}
 
     /**
      * Update record
@@ -77,21 +81,28 @@ class StorageController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'username' => 'nullable|string',
-            'password' => 'nullable|string',
-            'path' => 'nullable|string',
+            'ip' => 'string|ip',
+            'server' => 'nullable|string',
+            'username' => 'string',
+            'password' => 'string',
+            'path' => 'string',
         ]);
 
-        DB::table('storage')->where('id', $id)->update([
-            'ip' => $this->getUserIP(),
-            'server' => $this->getServerURL(),
+        $storage = StorageTable::find($id);
+        if (!$storage) {
+            return redirect()->route('admin.storage.index')
+                ->with('error', 'Record not found');
+        }
+        $storage->update([
+            'ip' => $request->ip,
+            'server' => $request->server_name,
             'username' => $request->username,
             'password' => $request->password,
             'path' => $request->path,
             'updated_at' => now(),
         ]);
 
-        return redirect()->route('admin.storage.index')
+        return redirect()->route('admin.storage.create')
             ->with('success', 'Record updated successfully');
     }
 
