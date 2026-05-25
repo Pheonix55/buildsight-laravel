@@ -48,6 +48,7 @@ Route::get('/storage', [StorageController::class, 'index'])->name('storage.index
 Route::get('/storage/create', [StorageController::class, 'create'])->name('storage.create');
 Route::post('/storage/store', [StorageController::class, 'store'])->name('storage.store');
 Route::get('/storage/edit/{id}', [StorageController::class, 'edit'])->name('storage.edit');
+Route::get('/storage/show/{id}', [StorageController::class, 'show']) ->name('storage.show');
 Route::put('/storage/update/{id}', [StorageController::class, 'update'])->name('storage.update');
 Route::get('/storage/delete/{id}', [StorageController::class, 'delete'])->name('storage.delete');
 

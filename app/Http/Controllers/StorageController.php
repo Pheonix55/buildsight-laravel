@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Models\Storage;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -21,8 +21,7 @@ class StorageController extends Controller
      */
     public function create()
     {
-        $data = Storage::first();
-        return view('storage.create',compact('data'));
+        return view('storage.create');
     }
 
     /**
@@ -30,20 +29,16 @@ class StorageController extends Controller
      */
     public function store(Request $request)
     {
-
-        // Optional validation (recommended)
+        // Validation
         $request->validate([
-            'ip' => 'nullable|string',
-            'server' => 'nullable|string',
             'username' => 'nullable|string',
             'password' => 'nullable|string',
             'path' => 'nullable|string',
-
         ]);
 
         DB::table('storage')->insert([
-            'ip' => $request->ip(),
-            'server' => $request->server('HTTP_HOST'), 
+            'ip' => $this->getUserIP(),
+            'server' => $this->getServerURL(),
             'username' => $request->username,
             'password' => $request->password,
             'path' => $request->path,
@@ -61,9 +56,20 @@ class StorageController extends Controller
     public function edit($id)
     {
         $data = DB::table('storage')->where('id', $id)->first();
-
         return view('storage.edit', compact('data'));
     }
+
+    public function show($id)
+{
+    $data = DB::table('storage')->where('id', $id)->first();
+
+    if (!$data) {
+        return redirect()->route('admin.storage.index')
+            ->with('error', 'Record not found');
+    }
+
+    return view('storage.show', compact('data'));
+}
 
     /**
      * Update record
@@ -71,16 +77,14 @@ class StorageController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'ip' => 'nullable|string',
-            'server' => 'nullable|string',
             'username' => 'nullable|string',
             'password' => 'nullable|string',
             'path' => 'nullable|string',
         ]);
 
         DB::table('storage')->where('id', $id)->update([
-            'ip' => $request->ip(),
-            'server' => $request->server('HTTP_HOST'),
+            'ip' => $this->getUserIP(),
+            'server' => $this->getServerURL(),
             'username' => $request->username,
             'password' => $request->password,
             'path' => $request->path,
@@ -100,5 +104,23 @@ class StorageController extends Controller
 
         return redirect()->route('admin.storage.index')
             ->with('success', 'Record deleted successfully');
+    }
+
+    /**
+     * Get real user IP
+     */
+    private function getUserIP()
+    {
+        return request()->header('X-Forwarded-For')
+            ? explode(',', request()->header('X-Forwarded-For'))[0]
+            : request()->ip();
+    }
+
+    /**
+     * Get full server URL
+     */
+    private function getServerURL()
+    {
+        return request()->getSchemeAndHttpHost();
     }
 }

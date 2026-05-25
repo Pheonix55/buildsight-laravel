@@ -3,9 +3,12 @@
     <!-- Page Title -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-            <h2 class="text-xl font-bold text-on-surface">Good morning, {{ auth()->user()->name }} 👋</h2>
+           <h2 class="text-xl font-bold text-gray-900">
+    Good morning, {{ auth()->user()->name }} 👋
+</h2>
             <p class="text-sm text-text-muted mt-0.5">Here's what's happening at {{ config('app.name') }} today.</p>
         </div>
+
         <div
             class="flex items-center gap-2 text-sm text-text-muted bg-surface-white border border-secondary-container rounded-xl px-4 py-2 w-fit">
             <span class="material-symbols-outlined text-primary" style="font-size:16px">calendar_today</span>

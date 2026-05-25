@@ -47,8 +47,7 @@
                         ['icon' => 'ti-map-pin', 'label' => 'Address 1', 'value' => $company->address_1],
                         ['icon' => 'ti-map-pin-2', 'label' => 'Address 2', 'value' => $company->address_2],
                         ['icon' => 'ti-flag', 'label' => 'Country ID', 'value' => $company->country_id],
-                        ['icon' => 'ti-map', 'label' => 'State/Province', 'value' => $company->state_province],
-                        ['icon' => 'ti-mailbox', 'label' => 'Postal Code', 'value' => $company->postal_code],
+                         ['icon' => 'ti-flag', 'label' => 'City ID', 'value' => $company->city_id],
                         ['icon' => 'ti-toggle-left', 'label' => 'Status', 'value' => $company->status],
                         ['icon' => 'ti-user', 'label' => 'Created By', 'value' => $company->created_by],
                         [

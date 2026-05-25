@@ -91,6 +91,14 @@
 
                         <div class="flex justify-end items-center gap-2">
 
+                                {{-- VIEW --}}
+    <a href="{{ route('admin.storage.show', $row->id) }}"
+       class="p-2 rounded-lg hover:bg-primary/10 text-text-muted hover:text-primary transition"
+       title="View">
+
+        <span class="material-symbols-outlined text-[18px]">visibility</span>
+    </a>
+
                             {{-- EDIT --}}
                             <a href="{{ route('admin.storage.edit', $row->id) }}"
                                class="p-2 rounded-lg hover:bg-status-upcoming/10 text-text-muted hover:text-status-upcoming transition"

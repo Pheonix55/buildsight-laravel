@@ -89,6 +89,7 @@ class AdminController extends Controller
             'postal_code' => 'nullable|string|max:20',
             'status' => 'required|in:active,inactive',
             'logo' => 'nullable|image|max:2048',
+            'city_id' => 'nullable|exists:cities,id',
         ]);
 
         try {
@@ -170,9 +171,35 @@ class AdminController extends Controller
     |-----------------------------------------
     */
     public function update(Request $request, $id)
-    {
-        // update logic here later
+{
+    $company = Company::findOrFail($id);
+
+    $validated = $request->validate([
+        'name' => 'required|string|max:255',
+        'email' => ['nullable', 'max:255'],
+        'phone' => ['nullable'],
+        'mobile' => ['nullable'],
+        'website' => 'nullable|url',
+        'description' => 'nullable|string',
+        'address_1' => 'nullable|string',
+        'address_2' => 'nullable|string',
+        'country_id' => 'nullable|exists:countries,id',
+        'city_id' => 'nullable|exists:cities,id',
+        'state_province' => 'nullable|string',
+        'postal_code' => 'nullable|string',
+        'status' => 'required|in:active,inactive',
+        'logo' => 'nullable|image|max:2048',
+    ]);
+
+    if ($request->hasFile('logo')) {
+        $validated['logo'] = $request->file('logo')->store('companies/logos', 'public');
     }
+
+    $company->update($validated);
+
+    return redirect()->route('admin.company.index')
+        ->with('success', 'Company updated successfully.');
+}
 
     /*
     |-----------------------------------------
