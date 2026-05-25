@@ -44,7 +44,7 @@ class AuthController extends Controller
             app(PermissionRegistrar::class)->setPermissionsTeamId(null);
             return redirect()->route('admin.dashboard');
         }
-        $companyId = $user->company->id;
+        $companyId = $user->company_id;
 
         if (!$companyId) {
             Auth::logout();
@@ -54,10 +54,15 @@ class AuthController extends Controller
             ])->onlyInput('email');
         }
 
-        session(['company_id' => $companyId]);
-        app(PermissionRegistrar::class)->setPermissionsTeamId($companyId);
+       session(['company_id' => $companyId]);
+app(PermissionRegistrar::class)->setPermissionsTeamId($companyId);
 
-        return redirect()->route('company.dashboard'); // fixed typo
+// 🔥 IMPORTANT FIX (MISSING PART)
+if (!$user->hasRole('company')) {
+    $user->assignRole('company');
+}
+
+return redirect()->route('company.dashboard'); // fixed typo
     }
 
 

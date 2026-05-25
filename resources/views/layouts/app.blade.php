@@ -363,14 +363,21 @@
         <nav class="flex-1 overflow-y-auto py-3 px-2.5 space-y-0.5">
 
             {{-- Dashboard (active) --}}
-            <a href="{{ route('admin.dashboard') }}"
-                class="nav-item nav-active flex items-center gap-3 px-3 py-2.5 rounded-xl font-semibold text-[13.5px]">
-                <span class="material-symbols-outlined shrink-0" style="color:#536c77">dashboard</span>
-                <span class="nav-label"> Site Dashboard</span>
-            </a>
-
-            {{-- company --}}
+            @company
+                <a href="{{ route('company.dashboard') }}"
+                    class="nav-item nav-active flex items-center gap-3 px-3 py-2.5 rounded-xl font-semibold text-[13.5px]">
+                    <span class="material-symbols-outlined shrink-0" style="color:#536c77">dashboard</span>
+                    <span class="nav-label"> Site Dashboard</span>
+                </a>
+            @endcompany
             @superAdmin
+                <a href="{{ route('admin.dashboard') }}"
+                    class="nav-item nav-active flex items-center gap-3 px-3 py-2.5 rounded-xl font-semibold text-[13.5px]">
+                    <span class="material-symbols-outlined shrink-0" style="color:#536c77">dashboard</span>
+                    <span class="nav-label"> Site Dashboard</span>
+                </a>
+
+                {{-- company --}}
                 {{-- @dd(auth()->user()->super_admin) --}}
                 <div>
                     <button onclick="toggleSubmenu('submenu-appointments', this)"
@@ -459,7 +466,7 @@
                     </a> --}}
                 </div>
 
-                
+
 
             </div>
 
@@ -494,39 +501,39 @@
                         <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span>
                         Cities
                     </a>
-  
+
                 </div>
             </div>
 
             {{-- Storage --}}
-<div>
-    <button onclick="toggleSubmenu('submenu-country-2', this)"
-        class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-[#536c77] transition-all duration-150 text-[13.5px]">
+            <div>
+                <button onclick="toggleSubmenu('submenu-country-2', this)"
+                    class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-[#536c77] transition-all duration-150 text-[13.5px]">
 
-       <span class="material-symbols-outlined shrink-0">inventory_2</span>
+                    <span class="material-symbols-outlined shrink-0">inventory_2</span>
 
-        <span class="nav-label flex-1 text-left">Storage</span>
+                    <span class="nav-label flex-1 text-left">Storage</span>
 
-        <span class="material-symbols-outlined chevron nav-label" style="font-size:16px">
-            expand_more
-        </span>
-    </button>
+                    <span class="material-symbols-outlined chevron nav-label" style="font-size:16px">
+                        expand_more
+                    </span>
+                </button>
 
-    <div id="submenu-country-2" class="submenu ml-3 mt-0.5 pl-5 border-l-2 border-slate-100 space-y-0.5">
+                <div id="submenu-country-2" class="submenu ml-3 mt-0.5 pl-5 border-l-2 border-slate-100 space-y-0.5">
 
-        
 
-        <a href="{{ route('admin.storage.index') }}"
-            class="submenu-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-500 hover:text-[#536c77] hover:bg-slate-50 text-[12.5px]">
 
-            <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span>
-            Menu
-        </a>
+                    <a href="{{ route('admin.storage.index') }}"
+                        class="submenu-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-500 hover:text-[#536c77] hover:bg-slate-50 text-[12.5px]">
 
-    </div>
-</div>
+                        <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span>
+                        Menu
+                    </a>
 
-            
+                </div>
+            </div>
+
+
 
             {{-- Payments --}}
             {{-- <div>
@@ -603,9 +610,9 @@
                 <span class="material-symbols-outlined shrink-0">settings</span>
                 <span class="nav-label">Settings</span>
             </a>
-            
 
-            
+
+
 
         </nav>
 
@@ -677,19 +684,44 @@
                 {{-- Divider --}}
                 <div class="hidden sm:block h-7 w-px bg-slate-200"></div>
 
-                {{-- Profile --}}
-                <div class="flex items-center gap-2 cursor-pointer group">
-                    <img alt="Receptionist Profile"
-                        class="w-9 h-9 rounded-full object-cover border-2 border-white ring-2 ring-slate-200 group-hover:ring-[#536c77]/40 transition-all"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuADatYABYjqnChzgYlg2TE9WBeylrs8QriGgvvnWYipknAzhVxC1Um--O7k61VN5YTpuOVHIYWmi1BLNBxnkBiqh17ydH1qpwU31mjXjLp0HRwmY8B-ORvDtGWR8vYwAhKiQzFfaHE_ZOwZH6-FUXK6AGbjrU35oiHqlXwzZ1zot_ruB9itxZK2VaaWsVxgDLU88AfJS9Za13nc8-2F9pEYboEcOhr4SsaoIEE7j9WJPfjj8L4q9wrF4tqtDANqRF9rWxoNAaWPB7WJ" />
-                    <div class="hidden md:block">
-                        <p class="text-sm font-bold leading-tight text-slate-700">{{ auth()->user()->name }}</p>
-                        {{-- <p class="text-[11px] text-slate-400">{{ auth()->user()}}</p> --}}
-                    </div>
-                    <span class="material-symbols-outlined text-slate-400 hidden md:block"
-                        style="font-size:16px">expand_more</span>
-                </div>
+             {{-- Profile --}}
+@php
+    $user = auth()->user();
+    $company = \App\Models\Company::find($user->company_id);
+@endphp
 
+<div class="flex items-center gap-2 cursor-pointer group">
+
+    {{-- Icon / Logo Area --}}
+    <div class="w-9 h-9 flex items-center justify-center rounded-full bg-slate-200 border-2 border-white ring-2">
+
+        @if($user->hasRole('Super Admin'))
+            {{-- Super Admin Icon (No image) --}}
+            <i class="fas fa-crown text-yellow-500"></i>
+        @elseif($company && $company->logo)
+            {{-- Company Logo --}}
+            <img
+                class="w-9 h-9 rounded-full object-cover"
+                src="{{ Storage::url($company->logo) }}"
+                alt="Company Logo"
+            />
+        @else
+            {{-- Default Icon --}}
+            <i class="fas fa-user text-slate-500"></i>
+        @endif
+
+    </div>
+
+    {{-- User Name --}}
+    <div class="hidden md:block">
+        <p class="text-sm font-bold text-slate-700">
+            {{ $user->name }}
+        </p>
+    </div>
+
+</div>
+
+</div>
             </div>
         </header>
 
@@ -698,8 +730,8 @@
             @yield('content')
         </div>
 
-        {{-- FOOTER --}}
-        <footer
+           {{-- FOOTER --}}
+    {{-- <footer
             class="border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-2 px-6 py-4 text-[11px] text-slate-400">
             <p>© 2024 Aura Aesthetics Clinic. Professional Edition.</p>
             <div class="flex gap-4">
@@ -707,7 +739,7 @@
                 <a class="hover:text-[#536c77] underline transition-all" href="#">Privacy Policy</a>
                 <a class="hover:text-[#536c77] underline transition-all" href="#">User Guide</a>
             </div>
-        </footer>
+        </footer>--}}
 
     </main>
 

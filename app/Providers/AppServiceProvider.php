@@ -38,7 +38,7 @@ class AppServiceProvider extends ServiceProvider
             return Auth::check() && Auth::user()->super_admin == 1;
         });
 
-        Blade::if('companyAdmin', function () {
+        Blade::if('company', function () {
 
             if (!Auth::check())
                 return false;
@@ -50,7 +50,7 @@ class AppServiceProvider extends ServiceProvider
 
             setPermissionsTeamId($companyId);
 
-            return Auth::user()->hasRole('company-admin');
+            return Auth::user()->hasRole('company');
         });
 
         Blade::if('role', function ($role) {

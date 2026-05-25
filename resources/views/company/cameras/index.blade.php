@@ -12,14 +12,15 @@
         <p class="text-sm text-slate-500 mt-1">Manage and monitor all project cameras</p>
     </div>
 
-    <a href="{{ route('company.cameras.create') }}"
-       class="flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-blue-600 text-white
-              text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md
-              hover:shadow-lg hover:scale-[1.02] transition">
-
-        <span class="material-symbols-outlined text-[18px]">add_circle</span>
-        Add Camera
-    </a>
+   <a href="{{ route('company.cameras.create') }}"
+   class="flex items-center gap-2 text-white
+          text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md
+          hover:shadow-lg hover:scale-[1.02] transition"
+   style="background-color:#000000;">
+    
+    <span class="material-symbols-outlined text-[18px]">add_circle</span>
+    Add Camera
+</a>
 
 </div>
 
