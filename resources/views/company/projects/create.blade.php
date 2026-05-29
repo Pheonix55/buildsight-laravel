@@ -278,18 +278,19 @@
                                 Country
                             </label>
 
-                            <select
-                                name="country"
-                                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
+                          <select name="country_id"
+        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
 
-                                <option value="">Select Country</option>
+    <option value="">Select Country</option>
 
-                                <option value="PK">Pakistan</option>
-                                <option value="US">United States</option>
-                                <option value="UK">United Kingdom</option>
-                                <option value="IN">India</option>
+   @foreach($countries as $country)
+    <option value="{{ $country->id }}"
+        {{ old('country_id') == $country->id ? 'selected' : '' }}>
+        {{ $country->name }}
+    </option>
+@endforeach
 
-                            </select>
+</select>
                         </div>
 
                         {{-- STATE --}}
@@ -297,30 +298,27 @@
                             <label
                                 class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">
 
-                                State / Province
+                                City
                             </label>
 
-                            <input type="text"
-                                   name="state_province"
-                                   value="{{ old('state_province') }}"
-                                   placeholder="Punjab"
-                                   class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
+                         <select name="city_id"
+        id="city-dropdown"
+        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
+
+    <option value="">Select City</option>
+
+    @foreach($cities as $city)
+    <option value="{{ $city->id }}"
+        {{ old('city_id') == $city->id ? 'selected' : '' }}>
+        {{ $city->name }}
+    </option>
+@endforeach
+
+</select>
                         </div>
 
                         {{-- POSTAL --}}
-                        <div>
-                            <label
-                                class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">
-
-                                Postal Code
-                            </label>
-
-                            <input type="text"
-                                   name="postal_code"
-                                   value="{{ old('postal_code') }}"
-                                   placeholder="46000"
-                                   class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
-                        </div>
+                     
 
                     </div>
 
