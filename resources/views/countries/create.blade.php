@@ -19,20 +19,48 @@
         <form method="POST" action="{{ route('company.countries.store') }}" class="space-y-4">
             @csrf
 
+            {{-- 🔴 ERROR MESSAGE BOX --}}
+            @if ($errors->any())
+                <div class="bg-red-100 text-red-700 p-3 rounded mb-4">
+                    <ul class="list-disc pl-5">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
             {{-- NAME --}}
             <div>
-                <label class="text-xs font-bold text-text-muted uppercase">Country Name</label>
+                <label class="text-xs font-bold text-text-muted uppercase">
+                    Country Name
+                </label>
+
                 <input type="text" name="name"
+                       value="{{ old('name') }}"
                        class="w-full mt-1 px-3 py-2 border rounded-xl"
                        placeholder="Pakistan">
+
+                {{-- field error --}}
+                @error('name')
+                    <span class="text-red-500 text-sm">{{ $message }}</span>
+                @enderror
             </div>
 
             {{-- CODE --}}
             <div>
-                <label class="text-xs font-bold text-text-muted uppercase">Country Code</label>
+                <label class="text-xs font-bold text-text-muted uppercase">
+                    Country Code
+                </label>
+
                 <input type="text" name="code"
+                       value="{{ old('code') }}"
                        class="w-full mt-1 px-3 py-2 border rounded-xl"
                        placeholder="PK">
+
+                @error('code')
+                    <span class="text-red-500 text-sm">{{ $message }}</span>
+                @enderror
             </div>
 
             {{-- BUTTON --}}
