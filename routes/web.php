@@ -1,3 +1,4 @@
+use App\Models\City;
 <?php
 use Illuminate\Support\Facades\Storage;
 
@@ -183,6 +184,24 @@ Route::prefix('company')->name('company.')->group(function () {
         Route::get('/comparison', [BuildSightController::class, 'apiComparison'])->name('comparison');
     });
 });
+
+
+Route::get('/api/cities/{country}', function ($countryId) {
+    return \App\Models\City::where('country_id', $countryId)
+        ->orderBy('name')
+        ->get(['id', 'name']);
+});
+
+
+
+
+
+
+
+
+
+
+
 
 
 Route::middleware(['auth', 'role:super_admin'])

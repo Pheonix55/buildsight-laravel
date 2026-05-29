@@ -13,12 +13,16 @@
     </div>
 
    <a href="{{ route('company.cameras.create') }}"
-   class="flex items-center gap-2 text-white
-          text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md
-          hover:shadow-lg hover:scale-[1.02] transition"
-   style="background-color:#000000;">
-    
-    <span class="material-symbols-outlined text-[18px]">add_circle</span>
+   class="flex items-center gap-2 text-sm font-semibold
+          text-slate-500 hover:text-[#536c77]
+          bg-white border border-slate-200
+          px-5 py-2.5 rounded-xl
+          transition-all hover:shadow-sm">
+
+    <span class="material-symbols-outlined text-[18px]">
+        add_circle
+    </span>
+
     Add Camera
 </a>
 

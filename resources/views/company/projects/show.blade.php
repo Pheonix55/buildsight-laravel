@@ -184,7 +184,14 @@
                         Location
                     </h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
-                        @foreach ([['Address Line 1', $project->address_1], ['Address Line 2', $project->address_2], ['Country', $project->country], ['State / Province', $project->state_province], ['Postal Code', $project->postal_code], ['Latitude', $project->lat], ['Longitude', $project->lng]] as [$label, $value])
+                        @foreach ([['Address Line 1', $project->address_1],
+                         ['Address Line 2', $project->address_2],
+                          ['Country', $project->country?->name],
+                            ['City', $project->city?->name], 
+                           ['State / Province', $project->state_province],
+                            ['Postal Code', $project->postal_code],
+                             ['Latitude', $project->lat],
+                              ['Longitude', $project->lng]] as [$label, $value])
                             @if ($value)
                                 <div>
                                     <dt class="text-[10px] font-bold text-text-muted uppercase tracking-wide">
@@ -255,19 +262,20 @@
                         <h3 class="font-bold text-[14px]">Cameras</h3>
 
                         {{-- ➕ ADD BUTTON --}}
-                        <button type="button" onclick="openCameraModal({{ $project->id }})"
-                            class="ml-2 p-1.5 rounded-lg hover:bg-blue-100 text-blue-600" title="Add Camera">
-
-                            <span class="material-symbols-outlined" style="font-size:18px">
-                                add_circle
-                            </span>
-                        </button>
+                     
                     </div>
 
-                    <span class="text-[11px] font-bold text-text-muted bg-surface-container-low px-2 py-0.5 rounded-full">
-                        {{ $project->cameras->count() }}
-                    </span>
+                      <button type="button" onclick="openCameraModal({{ $project->id }})"
+    class="ml-2 flex items-center justify-center w-8 h-8 rounded-lg
+           bg-primary/10 text-primary hover:bg-primary hover:text-white
+           transition-all duration-200 active:scale-95 shadow-sm hover:shadow-md"
+    title="Add Camera">
 
+    <span class="material-symbols-outlined" style="font-size:18px">
+        add_circle
+    </span>
+
+</button>
                 </div>
 
                 {{-- BODY --}}

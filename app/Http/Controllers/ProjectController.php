@@ -13,10 +13,10 @@ use App\Models\Agent;
 use Illuminate\Support\Str;
 class ProjectController extends Controller
 {
-    private function companyId(): int
-    {
-        return session('company_id');
-    }
+  private function companyId(): int
+{
+    return session('company_id') ?? 0;
+}
 
     public function index()
     {
