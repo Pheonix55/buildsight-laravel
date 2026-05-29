@@ -39,6 +39,16 @@ class Project extends Model
         return $this->belongsTo(Company::class);
     }
 
+    public function country()
+{
+    return $this->belongsTo(Country::class);
+}
+
+  public function city()
+{
+    return $this->belongsTo(City::class);
+}
+
     public function cameras()
     {
         return $this->hasMany(Camera::class);

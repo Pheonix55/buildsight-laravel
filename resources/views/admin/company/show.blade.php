@@ -46,8 +46,8 @@
                         ['icon' => 'ti-world', 'label' => 'Website', 'value' => $company->website],
                         ['icon' => 'ti-map-pin', 'label' => 'Address 1', 'value' => $company->address_1],
                         ['icon' => 'ti-map-pin-2', 'label' => 'Address 2', 'value' => $company->address_2],
-                        ['icon' => 'ti-flag', 'label' => 'Country ID', 'value' => $company->country_id],
-                         ['icon' => 'ti-flag', 'label' => 'City ID', 'value' => $company->city_id],
+                      ['icon' => 'ti-flag', 'label' => 'Country', 'value' => $company->country?->name],
+                      ['icon' => 'ti-map-pin', 'label' => 'City', 'value' => $company->city?->name],
                         ['icon' => 'ti-toggle-left', 'label' => 'Status', 'value' => $company->status],
                         ['icon' => 'ti-user', 'label' => 'Created By', 'value' => $company->created_by],
                         [

@@ -11,10 +11,10 @@ use Throwable;
 
 class ProjectController extends Controller
 {
-    private function companyId(): int
-    {
-        return session('company_id');
-    }
+  private function companyId(): int
+{
+    return session('company_id') ?? 0;
+}
 
     public function index()
     {

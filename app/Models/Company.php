@@ -3,10 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-
 use App\Models\User;
 use App\Models\Project;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use App\Models\Country;
+use App\Models\City;
+
 class Company extends Model
 {
     protected $fillable = [
@@ -20,7 +21,6 @@ class Company extends Model
         'address_2',
         'country_id',
         'city_id',
-
         'website',
         'state_province',
         'postal_code',
@@ -32,10 +32,6 @@ class Company extends Model
     {
         return $this->hasMany(User::class,'company_id');
     }
-    // public function users()
-    // {
-    //     return $this->belongsToMany(User::class);
-    // }
 
     public function projects()
     {
@@ -45,5 +41,16 @@ class Company extends Model
     public function creator()
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    // ✅ INSIDE CLASS
+    public function country()
+    {
+        return $this->belongsTo(Country::class, 'country_id');
+    }
+
+    public function city()
+    {
+        return $this->belongsTo(City::class, 'city_id');
     }
 }

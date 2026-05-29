@@ -185,6 +185,24 @@ Route::prefix('company')->name('company.')->group(function () {
 });
 
 
+Route::get('/api/cities/{country}', function ($countryId) {
+    return \App\Models\City::where('country_id', $countryId)
+        ->orderBy('name')
+        ->get(['id', 'name']);
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
 Route::get('/ftp-debug', function () {
     $setting = \App\Models\Storage::first();
 

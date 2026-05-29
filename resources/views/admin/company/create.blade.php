@@ -5,7 +5,7 @@
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
         <div>
             <div class="flex items-center gap-2 text-sm text-text-muted mb-1">
-                <a href="{{route('admin.dashboard')}}" class="hover:text-primary transition-colors">Companies</a>
+                <a href="{{ route('admin.dashboard') }}" class="hover:text-primary transition-colors">Companies</a>
                 <span class="material-symbols-outlined" style="font-size:14px">chevron_right</span>
                 <span class="text-on-surface font-medium">New Company</span>
             </div>
@@ -183,57 +183,51 @@
                                 class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-[13.5px] text-on-surface placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary focus:bg-white transition-all" />
                         </div>
 
-                      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-    <div>
-        <label class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5"
-            for="country">
-            Country
-        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5"
+                                    for="country">
+                                    Country
+                                </label>
 
-        <select id="country" name="country_id"
-            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-[13.5px] text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary focus:bg-white transition-all appearance-none cursor-pointer">
+                                <select name="country_id" id="country-dropdown"
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
+                                    <option value="">Select Country</option>
+                                    @foreach ($countries as $country)
+                                        <option value="{{ $country->id }}"
+                                            {{ old('country_id') == $country->id ? 'selected' : '' }}>
+                                            {{ $country->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
 
-            <option value="">Select country</option>
+                                @error('country_id')
+                                    <p class="text-red-500 text-[11px] mt-1">{{ $message }}</p>
+                                @enderror
+                            </div>
+                            <div> <label class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5"
+                                    for="city_id">
+                                    City
+                                </label>
 
-            @foreach($countries as $country)
-                <option value="{{ $country->id }}"
-                    {{ old('country_id') == $country->id ? 'selected' : '' }}>
-                    {{ $country->name }}
-                </option>
-            @endforeach
+                                <select name="city_id" id="city-dropdown"
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
+                                    <option value="">Select City</option>
+                                    @foreach ($cities as $city)
+                                        <option value="{{ $city->id }}"
+                                            {{ old('city_id') == $city->id ? 'selected' : '' }}>
+                                            {{ $city->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                @error('city_id')
+                                    <p class="text-red-500 text-[11px] mt-1">{{ $message }}</p>
+                                @enderror
+                            </div>
+                            <div>
 
-        </select>
-
-        @error('country_id')
-            <p class="text-red-500 text-[11px] mt-1">{{ $message }}</p>
-        @enderror
-    </div>
-</div>
-                           <div>
-    <label class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5"
-        for="city_id">
-        City
-    </label>
-
-    <select id="city_id" name="city_id"
-        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
-
-        <option value="">Select City</option>
-
-        @foreach($cities as $city)
-            <option value="{{ $city->id }}"
-                {{ old('city_id') == $city->id ? 'selected' : '' }}>
-                {{ $city->name }}
-            </option>
-        @endforeach
-
-    </select>
-
-    @error('city_id')
-        <p class="text-red-500 text-[11px] mt-1">{{ $message }}</p>
-    @enderror
-</div>
-                         {{-- <div>
+                            </div>
+                            {{-- <div>
                                 <label class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5"
                                     for="postal_code">
                                     Postal Code
@@ -244,7 +238,7 @@
                                 @error('postal_code')
                                     <p class="text-red-500 text-[11px] mt-1">{{ $message }}</p>
                                 @enderror
-                            </div>--}}
+                            </div> --}}
                         </div>
 
                     </div>
@@ -287,7 +281,8 @@
                                         {{-- Options rendered by JS --}}
                                     </div>
                                     <div id="users-empty"
-                                        class="hidden px-4 py-3 text-[12px] text-text-muted text-center">No users found.
+                                        class="hidden px-4 py-3 text-[12px] text-text-muted text-center">No
+                                        users found.
                                     </div>
                                 </div>
                             </div>
@@ -321,7 +316,8 @@
                                         {{-- Options rendered by JS --}}
                                     </div>
                                     <div id="managers-empty"
-                                        class="hidden px-4 py-3 text-[12px] text-text-muted text-center">No managers found.
+                                        class="hidden px-4 py-3 text-[12px] text-text-muted text-center">
+                                        No managers found.
                                     </div>
                                 </div>
                             </div>
@@ -778,6 +774,42 @@
 
         // Init
         ['users', 'managers'].forEach(key => renderOptions(key));
+    </script>
+
+    <script>
+        document.getElementById('country-dropdown').addEventListener('change', function() {
+            const countryId = this.value;
+            const cityDropdown = document.getElementById('city-dropdown');
+
+            // Reset city dropdown
+            cityDropdown.innerHTML = '<option value="">Select City</option>';
+
+            if (!countryId) return;
+
+            fetch(`/api/cities/${countryId}`)
+                .then(res => res.json())
+                .then(cities => {
+                    cities.forEach(city => {
+                        const option = document.createElement('option');
+                        option.value = city.id;
+                        option.textContent = city.name;
+                        cityDropdown.appendChild(option);
+                    });
+
+                    // Re-select old value if validation failed
+                    const oldCityId = "{{ old('city_id') }}";
+                    if (oldCityId) cityDropdown.value = oldCityId;
+                })
+                .catch(err => console.error('Failed to load cities:', err));
+        });
+
+        // On page load: if a country is already selected (old input), trigger the change
+        document.addEventListener('DOMContentLoaded', function() {
+            const countryDropdown = document.getElementById('country-dropdown');
+            if (countryDropdown.value) {
+                countryDropdown.dispatchEvent(new Event('change'));
+            }
+        });
     </script>
 
 @endsection
