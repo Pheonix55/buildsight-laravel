@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\Camera;
 use App\Models\Agent;
 use Illuminate\Support\Str;
+use App\Models\Country;
 class Project extends Model
 {
     use HasFactory;
@@ -24,7 +25,7 @@ class Project extends Model
         'address_1',
         'address_2',
         'country_id',
-         'city_id',
+        'city_id',
         'state_province',
         'postal_code',
         'start_date',
@@ -33,6 +34,7 @@ class Project extends Model
         'status',
         'ftp_folder',
         'priority',
+        'notify_after', //in mins
         'created_by',
     ];
 
@@ -55,6 +57,14 @@ class Project extends Model
     public function Agent()
     {
         return $this->hasOne(Agent::class);
+    }
+    public function country()
+    {
+        return $this->belongsTo(Country::class, 'country_id');
+    }
+    public function city()
+    {
+        return $this->belongsTo(Country::class, 'country_id');
     }
 
     protected $casts = [

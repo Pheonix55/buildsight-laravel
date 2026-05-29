@@ -63,7 +63,7 @@ Route::middleware(['auth'])
     ->prefix('company')
     ->name('company.')
     ->group(function () {
-        
+
         Route::get('/', [CompanyController::class, 'index'])->name('dashboard');
 
         Route::get('/users', [InvitationController::class, 'index'])
@@ -183,6 +183,23 @@ Route::prefix('company')->name('company.')->group(function () {
         Route::get('/comparison', [BuildSightController::class, 'apiComparison'])->name('comparison');
     });
 });
+
+
+Route::middleware(['auth', 'role:super_admin'])
+    ->prefix('datatable')
+    ->name('datatable.')
+    ->group(function () {
+        Route::get('/company', [AdminController::class, 'datablesCompany'])->name('company');
+        Route::get('/project', [AdminController::class, 'datablesProject'])->name('project');
+
+    });
+
+
+
+
+
+
+
 
 
 Route::get('/ftp-debug', function () {

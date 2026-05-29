@@ -19,6 +19,10 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             SuperAdminSeeder::class,
+            CompanySeeder::class,   // creates country, city, admin user + 10 companies
+            ProjectSeeder::class,   // 20 projects spread across companies
+            CameraSeeder::class,    // 50 cameras spread across projects
+
         ]);
     }
 }

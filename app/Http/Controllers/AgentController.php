@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\Agent;
@@ -105,25 +105,26 @@ class AgentController extends Controller
     {
         $agent = $request->input('_agent');
 
-        $cameras = Camera::where('project_id', $agent->project_id)
-            ->where('agent_id', $agent->id)
-            ->where('is_active', true)
-            ->get()
-            ->map(fn($cam) => [
-                'id' => $cam->id,
-                'name' => $cam->name,
-                'ip' => $cam->ip_address,
-                'http_port' => $cam->port,
-                'rtsp_port' => $cam->rtsp_port ?? 554,
-                'username' => $cam->username,
-                'password' => $cam->password,
-                'check_method' => $cam->check_method ?? 'rtsp_port',
-                'enabled' => (bool) $cam->is_active,
-            ]);
-
+        // $cameras = Camera::where('project_id', $agent->project_id)
+        //     ->where('agent_id', $agent->id)
+        //     ->where('is_active', true)
+        //     ->get()
+        //     ->map(fn($cam) => [
+        //         'id' => $cam->id,
+        //         'name' => $cam->name,
+        //         'ip' => $cam->ip_address,
+        //         'http_port' => $cam->port,
+        //         'rtsp_port' => $cam->rtsp_port ?? 554,
+        //         'username' => $cam->username,
+        //         'password' => $cam->password,
+        //         'check_method' => $cam->check_method ?? 'rtsp_port',
+        //         'enabled' => (bool) $cam->is_active,
+        //     ]);
+        $cameras = Camera::where('project_id', $agent->project_id)->get();
         return response()->json([
-            'agent_id' => $agent->agent_id,
+            'agent_id' => $agent->id,
             'cameras' => $cameras,
+            'agent_proj_id' => $agent
         ]);
     }
 

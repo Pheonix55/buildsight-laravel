@@ -1,8 +1,12 @@
 {
   "laravel_server": {
     "api_url": "http://localhost:8000",
-    "project_code": "PROJ-4W2EJB"
+    "project_code": "PROJ-4W2EJB",
+    "agent_token": "1452b87731c4d5ecefa581b542004485bcc06ac20ad3a6aa7bf65227333ed8f1"
   },
   "check_interval_seconds": 30,
-  "camera_refresh_seconds": 300
+  "camera_refresh_seconds": 300,
+  "agent": {
+    "id": "proj_4_matthew-henry"
+  }
 }

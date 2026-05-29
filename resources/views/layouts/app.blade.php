@@ -10,6 +10,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
         rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
@@ -416,62 +418,52 @@
 
                 </div>
             @endsuperAdmin
-
-            {{-- Patients --}}
-            <div>
-                <button onclick="toggleSubmenu('submenu-patients', this)"
-                    class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-[#536c77] transition-all duration-150 text-[13.5px]">
-                    <span class="material-symbols-outlined shrink-0">group</span>
-                    <span class="nav-label flex-1 text-left">Projects</span>
-                    <span class="material-symbols-outlined chevron nav-label" style="font-size:16px">expand_more</span>
-                </button>
-                <div id="submenu-patients" class="submenu ml-3 mt-0.5 pl-5 border-l-2 border-slate-100 space-y-0.5">
+            @company
+                {{-- Patients --}}
+                <div>
                     <a href="{{ route('company.projects.index') }}"
-                        class="submenu-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-500 hover:text-[#536c77] hover:bg-slate-50 text-[12.5px] transition-all">
-                        <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span>Show
+                        class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-[#536c77] transition-all duration-150 text-[13.5px]">
+                        <span class="material-symbols-outlined shrink-0">group</span>
+                        <span class="nav-label flex-1 text-left">Projects</span>
+                        {{-- <span class="material-symbols-outlined chevron nav-label" style="font-size:16px">expand_more</span> --}}
                     </a>
-                    {{-- <a href="#"
-                        class="submenu-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-500 hover:text-[#536c77] hover:bg-slate-50 text-[12.5px] transition-all">
-                        <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span>New Patient
-                    </a>
-                    <a href="#"
-                        class="submenu-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-500 hover:text-[#536c77] hover:bg-slate-50 text-[12.5px] transition-all">
-                        <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span>Medical Records
-                    </a>
-                    <a href="#"
-                        class="submenu-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-500 hover:text-[#536c77] hover:bg-slate-50 text-[12.5px] transition-all">
-                        <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span>Consent Forms
-                    </a> --}}
+                    {{-- <div id="submenu-patients" class="submenu ml-3 mt-0.5 pl-5 border-l-2 border-slate-100 space-y-0.5">
+                        <a href="{{ route('company.projects.index') }}"
+                            class="submenu-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-500 hover:text-[#536c77] hover:bg-slate-50 text-[12.5px] transition-all">
+                            <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span>Show
+                        </a>
+
+                    </div> --}}
                 </div>
-            </div>
 
-            {{-- Treatments --}}
-            <div>
-                <button onclick="toggleSubmenu('submenu-treatments', this)"
-                    class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-[#536c77] transition-all duration-150 text-[13.5px]">
-                    <span class="material-symbols-outlined shrink-0">medical_services</span>
-                    <span class="nav-label flex-1 text-left">Cameras</span>
-                    <span class="material-symbols-outlined chevron nav-label" style="font-size:16px">expand_more</span>
-                </button>
-                <div id="submenu-treatments" class="submenu ml-3 mt-0.5 pl-5 border-l-2 border-slate-100 space-y-0.5">
+                {{-- Treatments --}}
+                <div>
                     <a href="{{ route('company.cameras.index') }}"
-                        class="submenu-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-500 hover:text-[#536c77] hover:bg-slate-50 text-[12.5px] transition-all">
-                        <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span>Show
+                        class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-[#536c77] transition-all duration-150 text-[13.5px]">
+                        <span class="material-symbols-outlined shrink-0">medical_services</span>
+                        <span class="nav-label flex-1 text-left">Cameras</span>
+                        {{-- <span class="material-symbols-outlined chevron nav-label" style="font-size:16px">expand_more</span> --}}
                     </a>
+                    {{-- <div id="submenu-treatments" class="submenu ml-3 mt-0.5 pl-5 border-l-2 border-slate-100 space-y-0.5">
+                        <a href="{{ route('company.cameras.index') }}"
+                            class="submenu-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-500 hover:text-[#536c77] hover:bg-slate-50 text-[12.5px] transition-all">
+                            <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span>Show
+                        </a>
 
-                    {{-- <a href="#"
+                        {{-- <a href="#"
                         class="submenu-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-500 hover:text-[#536c77] hover:bg-slate-50 text-[12.5px] transition-all">
                         <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span>Treatment Plans
                     </a>
                     <a href="#"
                         class="submenu-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-500 hover:text-[#536c77] hover:bg-slate-50 text-[12.5px] transition-all">
                         <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span>Before & After
-                    </a> --}}
+                    </a> 
+                </div> --}}
+
+
+
                 </div>
-
-
-
-            </div>
+            @endcompany
             @superAdmin
                 {{-- Country Menu --}}
                 <div>
@@ -509,19 +501,17 @@
                 </div>
                 {{-- Storage --}}
                 <div>
-                    <button onclick="toggleSubmenu('submenu-country-2', this)"
+                    <a href="{{ route('admin.storage.create') }}"
                         class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-[#536c77] transition-all duration-150 text-[13.5px]">
 
                         <span class="material-symbols-outlined shrink-0">inventory_2</span>
 
                         <span class="nav-label flex-1 text-left">Storage</span>
 
-                        <span class="material-symbols-outlined chevron nav-label" style="font-size:16px">
-                            expand_more
-                        </span>
-                    </button>
 
-                    <div id="submenu-country-2" class="submenu ml-3 mt-0.5 pl-5 border-l-2 border-slate-100 space-y-0.5">
+                    </a>
+
+                    {{-- <div id="submenu-country-2" class="submenu ml-3 mt-0.5 pl-5 border-l-2 border-slate-100 space-y-0.5">
 
 
 
@@ -533,7 +523,7 @@
                             Menu
                         </a>
 
-                    </div>
+                    </div> --}}
                 </div>
             @endsuperAdmin
             <div>
@@ -544,9 +534,9 @@
 
                     <span class="nav-label flex-1 text-left">Image Comparison</span>
 
-                    <span class="material-symbols-outlined chevron nav-label" style="font-size:16px">
+                    {{-- <span class="material-symbols-outlined chevron nav-label" style="font-size:16px">
                         expand_more
-                    </span>
+                    </span> --}}
                 </a>
 
                 {{-- <div id="submenu-country-2" class="submenu ml-3 mt-0.5 pl-5 border-l-2 border-slate-100 space-y-0.5">
@@ -641,13 +631,13 @@
             </button>
 
             {{-- Search --}}
-            <div
+            {{-- <div
                 class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-full px-4 py-2 flex-1 max-w-xs lg:max-w-md">
                 <span class="material-symbols-outlined text-slate-400 shrink-0" style="font-size:18px">search</span>
                 <input
                     class="bg-transparent border-none focus:ring-0 text-sm w-full placeholder:text-slate-400 outline-none"
                     placeholder="Search patients, treatments..." type="text" />
-            </div>
+            </div> --}}
 
             <div class="ml-auto flex items-center gap-2 lg:gap-3">
 

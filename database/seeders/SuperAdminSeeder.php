@@ -11,17 +11,13 @@ class SuperAdminSeeder extends Seeder
 {
     public function run(): void
     {
-        $exists = User::where('super_admin', true)->exists();
-
-        if ($exists) {
-            return;
-        }
-
-        User::create([
-            'name' => 'Super Admin',
-            'email' => 'admin@buildsight.com',
-            'password' => Hash::make('123456'),
-            'super_admin' => true,
-        ]);
+        User::firstOrCreate(
+            ['email' => 'admin@buildsight.com'],
+            [
+                'name' => 'Super Admin',
+                'password' => Hash::make('123456'),
+                'super_admin' => true,
+            ]
+        );
     }
 }
