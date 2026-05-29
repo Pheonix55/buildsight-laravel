@@ -299,7 +299,13 @@
             });
 
             initDataTable('#company_table', {
-                ajax: '{{ route('datatable.company') }}',
+                ajax: {
+                    url: '{{ route('datatable.company') }}',
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                        Accept: 'application/json'
+                    }
+                },
                 serverSide: true,
                 columns: [{
                         data: 'profile',
@@ -324,7 +330,14 @@
             });
 
             initDataTable('#projects_table', {
-                ajax: '{{ route('datatable.project') }}',
+                ajax: {
+                    url: '{{ route('datatable.project') }}',
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                        Accept: 'application/json'
+                    }
+
+                },
                 serverSide: true,
                 columns: [{
                         data: 'project_info',

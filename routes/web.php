@@ -1,5 +1,5 @@
-use App\Models\City;
 <?php
+use App\Models\City;
 use Illuminate\Support\Facades\Storage;
 
 use App\Http\Controllers\AdminController;
@@ -195,17 +195,10 @@ Route::get('/api/cities/{country}', function ($countryId) {
 
 
 
-
-
-
-
-
-
-
-
-
-Route::middleware(['auth', 'role:super_admin'])
-    ->prefix('datatable')
+Route::
+    // middleware(['auth', 'role:super_admin'])
+    // ->
+    prefix('datatable')
     ->name('datatable.')
     ->group(function () {
         Route::get('/company', [AdminController::class, 'datablesCompany'])->name('company');

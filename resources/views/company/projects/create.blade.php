@@ -253,7 +253,7 @@
                                     </option>
                                 @endforeach
                             </select>
-                       
+
                             {{-- CITY --}}
                             <select name="city_id" id="city-dropdown"
                                 class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
@@ -269,8 +269,12 @@
                         </div>
                     </div>
 
+
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
                     {{-- DATES --}}
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                    <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
 
                         <div class="px-6 py-4 border-b border-slate-100">
                             <h3 class="font-bold text-[14px]">
@@ -309,25 +313,43 @@
                         </div>
                     </div>
 
-                    {{-- ALERT EMAIL --}}
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
 
-                        <div class="p-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 border-0">
+                        {{-- ALERT EMAIL --}}
+                        <div class="bg-white  overflow-hidden">
 
-                            <label class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">
+                            <div class="p-6">
 
-                                Alerts Email
-                            </label>
+                                <label class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">
 
-                            <input type="email" name="alerts_email" value="{{ old('alerts_email') }}"
-                                placeholder="alerts@example.com"
-                                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
+                                    Alerts Email
+                                </label>
 
+                                <input type="email" name="alerts_email" value="{{ old('alerts_email') }}"
+                                    placeholder="alerts@example.com"
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
+
+                            </div>
+                        </div>
+                        <div class="bg-white overflow-hidden">
+
+                            <div class="p-6">
+
+                                <label class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">
+
+                                    Send Alert after(mins)
+                                </label>
+
+                                <input type="email" name="notify_after" value="{{ old('notify_after') }}"
+                                    placeholder="10"
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
+
+                            </div>
                         </div>
                     </div>
 
                     {{-- FTP --}}
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                    <div class="bg-white overflow-hidden">
 
                         <div class="p-6">
 
@@ -342,9 +364,7 @@
 
                         </div>
                     </div>
-
                 </div>
-
                 {{-- RIGHT COLUMN --}}
                 <div class="space-y-5">
 

@@ -11,6 +11,12 @@ use App\Models\Camera;
 use App\Models\Agent;
 use Illuminate\Support\Str;
 use App\Models\Country;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Route;
+use App\Models\City;
+use Illuminate\Support\Facades\Storage;
 class Project extends Model
 {
     use HasFactory;
@@ -33,8 +39,8 @@ class Project extends Model
         'alerts_email',
         'status',
         'ftp_folder',
+        'notify_after',
         'priority',
-        'notify_after', //in mins
         'created_by',
     ];
 
@@ -42,16 +48,6 @@ class Project extends Model
     {
         return $this->belongsTo(Company::class);
     }
-
-    public function country()
-{
-    return $this->belongsTo(Country::class);
-}
-
-  public function city()
-{
-    return $this->belongsTo(City::class);
-}
 
     public function cameras()
     {
@@ -67,14 +63,6 @@ class Project extends Model
     public function Agent()
     {
         return $this->hasOne(Agent::class);
-    }
-    public function country()
-    {
-        return $this->belongsTo(Country::class, 'country_id');
-    }
-    public function city()
-    {
-        return $this->belongsTo(Country::class, 'country_id');
     }
 
     protected $casts = [

@@ -105,7 +105,7 @@ class AdminController extends Controller
             ->filterColumn('profile', function ($query, $keyword) {
                 $query->where(function ($q) use ($keyword) {
                     $q->where('name', 'like', "%{$keyword}%")
-                        ->orWhere('email', 'like', "%{$keyword}%");
+                        ->orWherDe('email', 'like', "%{$keyword}%");
                 });
             })
             ->filterColumn('status', function ($query, $keyword) {
