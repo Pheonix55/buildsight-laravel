@@ -26,7 +26,7 @@ class CityController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required',
+              'name' => 'required|string|unique:cities,name',
             'country_id' => 'required'
         ]);
 
