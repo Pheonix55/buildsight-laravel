@@ -8,6 +8,8 @@ use App\Models\Company;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\Camera;
+use App\Models\Agent;
+use Illuminate\Support\Str;
 class Project extends Model
 {
     use HasFactory;
@@ -48,6 +50,10 @@ class Project extends Model
         return $this->belongsToMany(User::class)
             ->withPivot('role')
             ->withTimestamps();
+    }
+    public function Agent()
+    {
+        return $this->hasOne(Agent::class);
     }
 
     protected $casts = [

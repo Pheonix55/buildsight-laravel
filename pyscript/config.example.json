@@ -1,0 +1,8 @@
+{
+  "laravel_server": {
+    "api_url": "https://your-laravel-app.com",
+    "project_code": "PROJ-A3X9K2"
+  },
+  "check_interval_seconds": 30,
+  "camera_refresh_seconds": 300
+}

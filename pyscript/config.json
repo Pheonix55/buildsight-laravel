@@ -1,0 +1,8 @@
+{
+  "laravel_server": {
+    "api_url": "http://localhost:8000",
+    "project_code": "PROJ-4W2EJB"
+  },
+  "check_interval_seconds": 30,
+  "camera_refresh_seconds": 300
+}

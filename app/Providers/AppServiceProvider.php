@@ -3,6 +3,7 @@
 namespace App\Providers;
 use App\Http\Middleware\CheckRole;
 use App\Http\Middleware\TeamsPermission;
+use App\Observers\ProjectObserver;
 use Illuminate\Foundation\Http\Kernel;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Routing\Router;
@@ -10,6 +11,7 @@ use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 
 use Illuminate\Support\Facades\Auth;
+use App\Models\Project;
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -66,5 +68,7 @@ class AppServiceProvider extends ServiceProvider
 
             return Auth::user()->hasRole($role);
         });
+
+        Project::observe(ProjectObserver::class);
     }
 }

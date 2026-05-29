@@ -13,7 +13,7 @@
         </div>
     </div>
 
-     <!-- ── METRIC CARDS ── -->
+    <!-- ── METRIC CARDS ── -->
     <section class="grid grid-cols-1 sm:grid-cols-3 gap-3 lg:gap-4">
 
         <!-- Card 1 -->
@@ -259,17 +259,12 @@
     <!-- ── TABLES ROW ── -->
     <section class="grid grid-cols-1  gap-4">
 
-        <!-- Today's Appointments Table -->
-       <div
+        <div
             class="bg-surface-white rounded-2xl shadow-sm border border-secondary-container/60 xl:col-span-3 overflow-hidden">
             <div class="px-5 py-4 border-b border-secondary-container flex justify-between items-center">
-                {{--<div>
-                    <h3 class="font-bold text-[15px] text-on-surface">Today's Appointments</h3>
-                    <p class="text-[11px] text-text-muted mt-0.5">4 scheduled · 1 cancelled</p>
-                </div>--}}
+
                 <button
                     class="text-primary text-[12px] font-semibold hover:underline transition-all flex items-center gap-1">
-                   {{--View All <span class="material-symbols-outlined" style="font-size:14px">arrow_forward</span>--}}
                 </button>
             </div>
             <div class="overflow-x-auto">
@@ -307,40 +302,39 @@
                                 <td class="px-5 py-3.5 text-[13px] text-on-surface-variant">{{ $company->status }}</td>
 
                                 <td class="px-5 py-3.5">
-    <div class="flex items-center gap-2">
+                                    <div class="flex items-center gap-2">
 
-        <!-- VIEW -->
-        <a href="{{ route('admin.company.show', $company->id) }}"
-           class="p-2 rounded-lg hover:bg-primary/10 text-text-muted hover:text-primary transition">
+                                        <!-- VIEW -->
+                                        <a href="{{ route('admin.company.show', $company->id) }}"
+                                            class="p-2 rounded-lg hover:bg-primary/10 text-text-muted hover:text-primary transition">
 
-            <span class="material-symbols-outlined text-[18px]">visibility</span>
-        </a>
+                                            <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                        </a>
 
-        <!-- EDIT -->
-        <a href="{{ route('admin.company.edit', $company->id) }}"
-           class="p-2 rounded-lg hover:bg-status-upcoming/10 text-text-muted hover:text-status-upcoming transition">
+                                        <!-- EDIT -->
+                                        <a href="{{ route('admin.company.edit', $company->id) }}"
+                                            class="p-2 rounded-lg hover:bg-status-upcoming/10 text-text-muted hover:text-status-upcoming transition">
 
-            <span class="material-symbols-outlined text-[18px]">edit</span>
-        </a>
+                                            <span class="material-symbols-outlined text-[18px]">edit</span>
+                                        </a>
 
-        <!-- DELETE -->
-        <form action="{{ route('admin.company.destroy', $company->id) }}"
-              method="POST"
-              onsubmit="return confirm('Are you sure?')">
+                                        <!-- DELETE -->
+                                        <form action="{{ route('admin.company.destroy', $company->id) }}" method="POST"
+                                            onsubmit="return confirm('Are you sure?')">
 
-            @csrf
-            @method('DELETE')
+                                            @csrf
+                                            @method('DELETE')
 
-            <button type="submit"
-                class="p-2 rounded-lg hover:bg-red-100 text-text-muted hover:text-red-600 transition">
+                                            <button type="submit"
+                                                class="p-2 rounded-lg hover:bg-red-100 text-text-muted hover:text-red-600 transition">
 
-                <span class="material-symbols-outlined text-[18px]">delete</span>
-            </button>
+                                                <span class="material-symbols-outlined text-[18px]">delete</span>
+                                            </button>
 
-        </form>
+                                        </form>
 
-    </div>
-</td>
+                                    </div>
+                                </td>
                             </tr>
                         @endforeach
                     </tbody>

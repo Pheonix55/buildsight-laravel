@@ -104,7 +104,7 @@
 
         {{-- table --}}
         <div class="overflow-x-auto">
-            <table class="w-full text-left min-w-[720px]">
+            <table class="w-full text-left min-w-[720px]" id="projectsTable">
                 <thead>
                     <tr class="bg-surface-container-low">
                         <th class="px-5 py-3 text-[10px] font-bold text-text-muted uppercase tracking-wider">Project</th>
@@ -140,7 +140,7 @@
                                 'urgent' => 'bg-status-cancelled',
                             ];
                         @endphp
-                        <tr class="hover:bg-surface-container-low/60 transition-colors" >
+                        <tr class="hover:bg-surface-container-low/60 transition-colors">
 
                             {{-- Project name + address --}}
                             <td class="px-5 py-4">
@@ -225,39 +225,39 @@
                             </td>
 
                             {{-- Actions --}}
-                           <td class="px-5 py-4">
-    <div class="flex items-center justify-end gap-1">
+                            <td class="px-5 py-4">
+                                <div class="flex items-center justify-end gap-1">
 
-        {{-- VIEW --}}
-        <a href="{{ route('company.projects.show', $project) }}"
-            class="p-1.5 rounded-lg hover:bg-primary/10 text-text-muted hover:text-primary transition-colors"
-            title="View">
-            <span class="material-symbols-outlined" style="font-size:18px">visibility</span>
-        </a>
+                                    {{-- VIEW --}}
+                                    <a href="{{ route('company.projects.show', $project) }}"
+                                        class="p-1.5 rounded-lg hover:bg-primary/10 text-text-muted hover:text-primary transition-colors"
+                                        title="View">
+                                        <span class="material-symbols-outlined" style="font-size:18px">visibility</span>
+                                    </a>
 
-        {{-- EDIT --}}
-        <a href="{{ route('company.projects.edit', $project) }}"
-            class="p-1.5 rounded-lg hover:bg-primary/10 text-text-muted hover:text-primary transition-colors"
-            title="Edit">
-            <span class="material-symbols-outlined" style="font-size:18px">edit_square</span>
-        </a>
+                                    {{-- EDIT --}}
+                                    <a href="{{ route('company.projects.edit', $project) }}"
+                                        class="p-1.5 rounded-lg hover:bg-primary/10 text-text-muted hover:text-primary transition-colors"
+                                        title="Edit">
+                                        <span class="material-symbols-outlined" style="font-size:18px">edit_square</span>
+                                    </a>
 
-      
 
-        {{-- DELETE --}}
-        <form method="POST" action="{{ route('company.projects.destroy', $project) }}"
-            onsubmit="return confirm('Delete {{ addslashes($project->name) }}?')">
-            @csrf
-            @method('DELETE')
-            <button type="submit"
-                class="p-1.5 rounded-lg hover:bg-status-cancelled/10 text-text-muted hover:text-status-cancelled transition-colors"
-                title="Delete">
-                <span class="material-symbols-outlined" style="font-size:18px">delete</span>
-            </button>
-        </form>
 
-    </div>
-</td>
+                                    {{-- DELETE --}}
+                                    <form method="POST" action="{{ route('company.projects.destroy', $project) }}"
+                                        onsubmit="return confirm('Delete {{ addslashes($project->name) }}?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit"
+                                            class="p-1.5 rounded-lg hover:bg-status-cancelled/10 text-text-muted hover:text-status-cancelled transition-colors"
+                                            title="Delete">
+                                            <span class="material-symbols-outlined" style="font-size:18px">delete</span>
+                                        </button>
+                                    </form>
+
+                                </div>
+                            </td>
                         </tr>
                     @empty
                         <tr>
@@ -287,7 +287,7 @@
 
         {{-- Pagination --}}
         @if ($projects->hasPages())
-            <div class="px-5 py-4 border-t border-secondary-container flex items-center justify-between">
+            <div class="px-5 py-4 border-t border-secondary-container flex items-center justify-between ">
                 <p class="text-[12px] text-text-muted">
                     Showing {{ $projects->firstItem() }}–{{ $projects->lastItem() }} of {{ $projects->total() }}
                 </p>
@@ -296,5 +296,118 @@
         @endif
 
     </div>
+    @push('scripts')
+        <script>
+            $(document).ready(function() {
 
+                // Remove DataTables' own stylesheet to prevent any style conflict
+                $('link[href*="dataTables"]').remove();
+
+                const table = $('#projectsTable').DataTable({
+
+                    // ── Disable features you already have in Blade ──
+                    searching: true,
+                    ordering: true,
+                    paging: true,
+                    info: true,
+                    pageLength: 15,
+
+                    // ── Strip ALL DataTables-generated chrome ──
+                    // We keep only: l=length, f=filter, t=table, i=info, p=pagination
+                    // But we wrap them in our own Tailwind containers
+                    dom: '<"flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-5 py-4 border-b border-secondary-container"' +
+                        '<"text-[12px] text-text-muted"i>' +
+                        '<"flex items-center gap-2"f>' +
+                        '>' +
+                        't' +
+                        '<"px-5 py-4 border-t border-secondary-container flex items-center justify-between"' +
+                        '<"text-[12px] text-text-muted"i>' +
+                        '<"dt-pagination"p>' +
+                        '>',
+
+                    // ── Column definitions ──
+                    columnDefs: [{
+                            orderable: false,
+                            targets: -1
+                        }, // Actions column not sortable
+                    ],
+
+                    // ── Language overrides ──
+                    language: {
+                        search: '',
+                        searchPlaceholder: 'Search projects...',
+                        info: 'Showing _START_–_END_ of _TOTAL_',
+                        infoEmpty: 'No projects found',
+                        infoFiltered: '(filtered from _MAX_)',
+                        lengthMenu: '_MENU_ per page',
+                        paginate: {
+                            previous: '<span class="material-symbols-outlined" style="font-size:16px">chevron_left</span>',
+                            next: '<span class="material-symbols-outlined" style="font-size:16px">chevron_right</span>',
+                        },
+                    },
+
+                    // ── Init callback: inject Tailwind classes into generated elements ──
+                    initComplete: function() {
+                        styleDataTables();
+                    },
+                });
+
+                function styleDataTables() {
+                    // Search input → match your existing search input style
+                    $('div.dataTables_filter input')
+                        .attr('placeholder', 'Search projects...')
+                        .addClass(
+                            'pl-3 pr-3 py-2 text-[12px] bg-surface-container-low border border-secondary-container ' +
+                            'rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary ' +
+                            'w-52 transition-all'
+                        )
+                        .removeClass(''); // strip DT's own classes
+
+                    $('div.dataTables_filter label')
+                        .addClass('flex items-center gap-2 text-[12px] text-text-muted');
+
+                    // Info text
+                    $('div.dataTables_info')
+                        .addClass('text-[12px] text-text-muted');
+
+                    // Length select
+                    $('div.dataTables_length select')
+                        .addClass(
+                            'px-3 py-2 text-[12px] bg-surface-container-low border border-secondary-container ' +
+                            'rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary ' +
+                            'text-on-surface transition-all appearance-none cursor-pointer'
+                        );
+
+                    // Pagination buttons → styled like your existing pagination
+                    stylePagination();
+                }
+
+                function stylePagination() {
+                    const $pg = $('div.dt-pagination .dataTables_paginate');
+                    $pg.addClass('flex items-center gap-1');
+
+                    $pg.find('.paginate_button').each(function() {
+                        $(this).addClass(
+                            'px-3 py-1.5 text-[12px] rounded-xl cursor-pointer transition-all font-medium ' +
+                            'text-text-muted hover:bg-primary/10 hover:text-primary'
+                        );
+                    });
+
+                    $pg.find('.paginate_button.current').addClass(
+                        '!bg-primary !text-white hover:!bg-primary/90'
+                    );
+
+                    $pg.find('.paginate_button.disabled').addClass(
+                        '!opacity-40 !cursor-not-allowed hover:!bg-transparent hover:!text-text-muted'
+                    );
+                }
+
+                // Re-style pagination after every page change
+                table.on('draw', function() {
+                    stylePagination();
+                });
+
+            });
+        </script>
+    @endpush
 @endsection

@@ -563,83 +563,28 @@
                 </div> --}}
             </div>
 
-
-            {{-- Payments --}}
-            {{-- <div>
-                <button onclick="toggleSubmenu('submenu-payments', this)"
-                    class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-[#536c77] transition-all duration-150 text-[13.5px]">
-                    <span class="material-symbols-outlined shrink-0">payments</span>
-                    <span class="nav-label flex-1 text-left">Billing & Invoices</span>
-                    <span class="material-symbols-outlined chevron nav-label" style="font-size:16px">expand_more</span>
-                </button>
-                <div id="submenu-payments" class="submenu ml-3 mt-0.5 pl-5 border-l-2 border-slate-100 space-y-0.5">
-                    <a href="#"
-                        class="submenu-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-500 hover:text-[#536c77] hover:bg-slate-50 text-[12.5px] transition-all">
-                        <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span>Invoices
-                    </a>
-                    <a href="#"
-                        class="submenu-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-500 hover:text-[#536c77] hover:bg-slate-50 text-[12.5px] transition-all">
-                        <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span>
-                        Pending
-                        <span
-                            class="ml-auto bg-amber-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full leading-none">3</span>
-                    </a>
-                    <a href="#"
-                        class="submenu-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-500 hover:text-[#536c77] hover:bg-slate-50 text-[12.5px] transition-all">
-                        <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span>Refunds
-                    </a>
-                </div>
-            </div> --}}
-
-            {{-- Staff --}}
-            {{-- <button onclick="toggleSubmenu('submenu-staff', this)"
-                    class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-[#536c77] transition-all duration-150 text-[13.5px]">
-                    <span class="material-symbols-outlined shrink-0">badge</span>
-                    <span class="nav-label flex-1 text-left"> Security Staffs</span>
-                    <span class="material-symbols-outlined chevron nav-label"
-                        style="font-size:16px">expand_more</span>
-                </button>
-                <div id="submenu-staff" class="submenu ml-3 mt-0.5 pl-5 border-l-2 border-slate-100 space-y-0.5">
-                    <a href="#"
-                        class="submenu-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-500 hover:text-[#536c77] hover:bg-slate-50 text-[12.5px] transition-all">
-                        <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span>Team Members
-                    </a>
-                    <a href="#"
-                        class="submenu-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-500 hover:text-[#536c77] hover:bg-slate-50 text-[12.5px] transition-all">
-                        <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span>Schedules
-                    </a>
-                    <a href="#"
-                        class="submenu-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-500 hover:text-[#536c77] hover:bg-slate-50 text-[12.5px] transition-all">
-                        <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span>Roles & Permissions
-                    </a>
-                </div>
-            </div> --}}
-
-
             {{-- Divider --}}
             <div class="my-2 border-t border-slate-100"></div>
-
-            {{-- Reports --}}
-            <a href="{{ route('admin.roles.index') }}"
-                class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-[#536c77] transition-all duration-150 text-[13.5px]">
-                <span class="material-symbols-outlined shrink-0">assessment</span>
-                <span class="nav-label">Roles & Permissions</span>
-            </a>
-
-
-
-            {{-- Settings --}}
-            <a href="{{ route('admin.permissions.index') }}"
-                class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-[#536c77] transition-all duration-150 text-[13.5px]">
-                <span class="material-symbols-outlined shrink-0">settings</span>
-                <span class="nav-label">Permissions</span>
-            </a>
+            @superAdmin
+                {{-- Reports --}}
+                <a href="{{ route('admin.roles.index') }}"
+                    class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-[#536c77] transition-all duration-150 text-[13.5px]">
+                    <span class="material-symbols-outlined shrink-0">assessment</span>
+                    <span class="nav-label">Roles & Permissions</span>
+                </a>
+                {{-- Settings --}}
+                <a href="{{ route('admin.permissions.index') }}"
+                    class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-[#536c77] transition-all duration-150 text-[13.5px]">
+                    <span class="material-symbols-outlined shrink-0">settings</span>
+                    <span class="nav-label">Permissions</span>
+                </a>
+            @endsuperAdmin
             <a href="#"
                 class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-[#536c77] transition-all duration-150 text-[13.5px]">
                 <span class="material-symbols-outlined shrink-0">settings</span>
                 <span class="nav-label">Settings</span>
             </a>
-            
+
 
 
 
@@ -717,44 +662,42 @@
                 {{-- Divider --}}
                 <div class="hidden sm:block h-7 w-px bg-slate-200"></div>
 
-             {{-- Profile --}}
-@php
-    $user = auth()->user();
-    $company = \App\Models\Company::find($user->company_id);
-@endphp
+                {{-- Profile --}}
+                @php
+                    $user = auth()->user();
+                    $company = \App\Models\Company::find($user->company_id);
+                @endphp
 
-<div class="flex items-center gap-2 cursor-pointer group">
+                <div class="flex items-center gap-2 cursor-pointer group">
 
-    {{-- Icon / Logo Area --}}
-    <div class="w-9 h-9 flex items-center justify-center rounded-full bg-slate-200 border-2 border-white ring-2">
+                    {{-- Icon / Logo Area --}}
+                    <div
+                        class="w-9 h-9 flex items-center justify-center rounded-full bg-slate-200 border-2 border-white ring-2">
 
-        @if($user->hasRole('Super Admin'))
-            {{-- Super Admin Icon (No image) --}}
-            <i class="fas fa-crown text-yellow-500"></i>
-        @elseif($company && $company->logo)
-            {{-- Company Logo --}}
-            <img
-                class="w-9 h-9 rounded-full object-cover"
-                src="{{ Storage::url($company->logo) }}"
-                alt="Company Logo"
-            />
-        @else
-            {{-- Default Icon --}}
-            <i class="fas fa-user text-slate-500"></i>
-        @endif
+                        @if ($user->hasRole('Super Admin'))
+                            {{-- Super Admin Icon (No image) --}}
+                            <i class="fas fa-crown text-yellow-500"></i>
+                        @elseif($company && $company->logo)
+                            {{-- Company Logo --}}
+                            <img class="w-9 h-9 rounded-full object-cover" src="{{ Storage::url($company->logo) }}"
+                                alt="Company Logo" />
+                        @else
+                            {{-- Default Icon --}}
+                            <i class="fas fa-user text-slate-500"></i>
+                        @endif
 
-    </div>
+                    </div>
 
-    {{-- User Name --}}
-    <div class="hidden md:block">
-        <p class="text-sm font-bold text-slate-700">
-            {{ $user->name }}
-        </p>
-    </div>
+                    {{-- User Name --}}
+                    <div class="hidden md:block">
+                        <p class="text-sm font-bold text-slate-700">
+                            {{ $user->name }}
+                        </p>
+                    </div>
 
-</div>
+                </div>
 
-</div>
+            </div>
             </div>
         </header>
 
@@ -763,20 +706,25 @@
             @yield('content')
         </div>
 
-           {{-- FOOTER --}}
-    {{-- <footer
+        {{-- FOOTER --}}
+        <footer
             class="border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-2 px-6 py-4 text-[11px] text-slate-400">
-            <p>© <span id="currentyear"></span> {{ config('app.name') }}</p>
+            <p>© <span id="currentyear">2026 </span> {{ config('app.name') }}</p>
             <div class="flex gap-4">
                 {{-- <a class="hover:text-[#536c77] underline transition-all" href="#">Support</a>
                 <a class="hover:text-[#536c77] underline transition-all" href="#">Privacy Policy</a>
                 <a class="hover:text-[#536c77] underline transition-all" href="#">User Guide</a> --}}
             </div>
-        </footer>--}}
+        </footer>
 
     </main>
+
     <script>
-        document.getElementById('currentyear').textContent = new Date().getFullYear();
+        const yearElement = document.getElementById('current-year');
+        console.log(yearElement);
+        if (yearElement) {
+            yearElement.textContent = new Date().getFullYear();
+        }
     </script>
     <script>
         // ── Date display ──

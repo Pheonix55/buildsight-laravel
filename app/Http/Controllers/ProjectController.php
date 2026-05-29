@@ -7,6 +7,8 @@ use App\Models\Project;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
+use App\Models\Agent;
+use Illuminate\Support\Str;
 class ProjectController extends Controller
 {
     private function companyId(): int
@@ -18,7 +20,7 @@ class ProjectController extends Controller
     {
         $projects = Project::where('company_id', $this->companyId())
             ->latest()
-            ->paginate(15);
+            ->paginate(10);
 
         return view('company.projects.index', compact('projects'));
     }
@@ -31,8 +33,7 @@ class ProjectController extends Controller
     public function store(Request $request)
     {
 
-    
-        // ✅ FIX: empty string handling
+
         $request->merge([
             'lat' => $request->lat === '' ? null : $request->lat,
             'lng' => $request->lng === '' ? null : $request->lng,
@@ -74,8 +75,9 @@ class ProjectController extends Controller
         try {
             $validated['company_id'] = $this->companyId();
             $validated['created_by'] = auth()->id();
-
+            $validated['project_code'] = 'PROJ-' . strtoupper(Str::random(6));
             Project::create($validated);
+
 
             return redirect()
                 ->route('company.projects.index')
@@ -93,16 +95,16 @@ class ProjectController extends Controller
         }
     }
 
-   
+
 
     public function show(Project $project)
-{
-            $this->authorizeProject($project);
+    {
+        $this->authorizeProject($project);
 
-    $project->load(['cameras', 'members']);
- 
-    return view('company.projects.show', compact('project'));
-}
+        $project->load(['cameras', 'members']);
+
+        return view('company.projects.show', compact('project'));
+    }
 
     public function edit(Project $project)
     {
@@ -145,7 +147,7 @@ class ProjectController extends Controller
             'alerts_email' => 'nullable|email|max:255',
 
             // STATUS (MATCH BLADE)
-           'status' => 'required|in:active,inactive,on_hold,planning,completed,cancelled',
+            'status' => 'required|in:active,inactive,on_hold,planning,completed,cancelled',
             'priority' => 'required|in:low,medium,high,urgent',
 
             // FTP FIXED

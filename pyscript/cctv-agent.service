@@ -1,0 +1,16 @@
+[Unit]
+Description=CCTV Monitoring Agent
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/cctv-agent
+ExecStart=/usr/bin/python3 /opt/cctv-agent/agent.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

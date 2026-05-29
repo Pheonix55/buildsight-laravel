@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
+use App\Models\Project;
+use App\Models\Agent;
 class Camera extends Model
 {
     use HasFactory;
@@ -28,6 +30,8 @@ class Camera extends Model
     |-----------------------------------------
     */
     protected $casts = [
+        'password' => 'encrypted',
+
         'port' => 'integer',
         'is_active' => 'boolean',
         'last_seen_at' => 'datetime',
@@ -41,5 +45,26 @@ class Camera extends Model
     public function project()
     {
         return $this->belongsTo(Project::class);
+    }
+
+
+    protected $hidden = ['password'];
+
+    public function agent()
+    {
+        return $this->belongsTo(Agent::class);
+    }
+    public function statuses()
+    {
+        return $this->hasMany(CameraStatus::class);
+    }
+
+    public function isOnline(): bool
+    {
+        return $this->status === 'online';
+    }
+    public function isOffline(): bool
+    {
+        return $this->status === 'offline';
     }
 }
