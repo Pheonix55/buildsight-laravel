@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Project;
+use App\Models\Country;
+use App\Models\City;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
@@ -25,14 +27,15 @@ class ProjectController extends Controller
 
     public function create()
     {
-        return view('company.projects.create');
+        $countries = Country::all();
+        $cities = City::all(); // optional (AJAX use karein to later filter hoga)
+
+        return view('company.projects.create', compact('countries', 'cities'));
     }
 
     public function store(Request $request)
     {
-
-    
-        // ✅ FIX: empty string handling
+        
         $request->merge([
             'lat' => $request->lat === '' ? null : $request->lat,
             'lng' => $request->lng === '' ? null : $request->lng,
@@ -52,9 +55,10 @@ class ProjectController extends Controller
 
             'address_1' => 'nullable|string|max:255',
             'address_2' => 'nullable|string|max:255',
-            'country' => 'nullable|string|max:100',
-            'state_province' => 'nullable|string|max:100',
-            'postal_code' => 'nullable|string|max:20',
+
+            // ✅ FIXED RELATIONS
+            'country_id' => 'nullable|exists:countries,id',
+            'city_id' => 'nullable|exists:cities,id',
 
             // DATES
             'start_date' => 'nullable|date',
@@ -62,12 +66,12 @@ class ProjectController extends Controller
 
             'alerts_email' => 'nullable|email|max:255',
 
-            // STATUS (MATCH YOUR BLADE)
-            'status' => 'required|in:active,inactive',
+            // STATUS
+            'status' => 'required|in:active,inactive,planning,on_hold,completed,cancelled',
 
-            'priority' => 'required|in:low,medium,high,urgent',
+            // PRIORITY
+            'priority' => 'required|in:low,medium,high',
 
-            // FTP (FIXED - NO REGEX ISSUE)
             'ftp_folder' => 'nullable|string|max:100',
         ]);
 
@@ -93,28 +97,29 @@ class ProjectController extends Controller
         }
     }
 
-   
-
     public function show(Project $project)
-{
-            $this->authorizeProject($project);
+    {
+        $this->authorizeProject($project);
 
-    $project->load(['cameras', 'members']);
- 
-    return view('company.projects.show', compact('project'));
-}
+        $project->load(['country', 'city', 'cameras', 'members']);
+
+        return view('company.projects.show', compact('project'));
+    }
 
     public function edit(Project $project)
     {
         $this->authorizeProject($project);
-        return view('company.projects.edit', compact('project'));
+
+        $countries = Country::all();
+        $cities = City::all();
+
+        return view('company.projects.edit', compact('project', 'countries', 'cities'));
     }
 
     public function update(Request $request, Project $project)
     {
         $this->authorizeProject($project);
 
-        // ✅ FIX: empty string handling
         $request->merge([
             'lat' => $request->lat === '' ? null : $request->lat,
             'lng' => $request->lng === '' ? null : $request->lng,
@@ -134,9 +139,10 @@ class ProjectController extends Controller
 
             'address_1' => 'nullable|string|max:255',
             'address_2' => 'nullable|string|max:255',
-            'country' => 'nullable|string|max:100',
-            'state_province' => 'nullable|string|max:100',
-            'postal_code' => 'nullable|string|max:20',
+
+            // ✅ FIXED RELATIONS
+            'country_id' => 'nullable|exists:countries,id',
+            'city_id' => 'nullable|exists:cities,id',
 
             // DATES
             'start_date' => 'nullable|date',
@@ -144,11 +150,12 @@ class ProjectController extends Controller
 
             'alerts_email' => 'nullable|email|max:255',
 
-            // STATUS (MATCH BLADE)
-           'status' => 'required|in:active,inactive,on_hold,planning,completed,cancelled',
-            'priority' => 'required|in:low,medium,high,urgent',
+            // STATUS
+            'status' => 'required|in:active,inactive,planning,on_hold,completed,cancelled',
 
-            // FTP FIXED
+            // PRIORITY
+            'priority' => 'required|in:low,medium,high',
+
             'ftp_folder' => 'nullable|string|max:100',
         ]);
 

@@ -80,6 +80,7 @@ class StorageController extends Controller
      */
     public function update(Request $request, $id)
     {
+        dd($request->all(), $id);
         $request->validate([
             'ip' => 'string|ip',
             'server' => 'nullable|string',
