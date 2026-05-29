@@ -38,13 +38,13 @@
     </div>
 
     <form action="{{ route('company.projects.store') }}" method="POST" id="create-project-form">
+        @csrf
+
         {{-- SUCCESS MESSAGE --}}
         @if (session('success'))
             <div
                 class="mb-4 flex items-center gap-2 px-4 py-3 rounded-xl bg-green-50 border border-green-200 text-green-700 text-sm shadow-sm">
-                <span class="material-symbols-outlined text-green-500" style="font-size:18px">
-                    check_circle
-                </span>
+                <span class="material-symbols-outlined text-green-500" style="font-size:18px">check_circle</span>
                 {{ session('success') }}
             </div>
         @endif
@@ -53,9 +53,7 @@
         @if (session('error'))
             <div
                 class="mb-4 flex items-center gap-2 px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm shadow-sm">
-                <span class="material-symbols-outlined text-red-500" style="font-size:18px">
-                    error
-                </span>
+                <span class="material-symbols-outlined text-red-500" style="font-size:18px">error</span>
                 {{ session('error') }}
             </div>
         @endif
@@ -64,12 +62,9 @@
         @if ($errors->any())
             <div class="mb-4 px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm shadow-sm">
                 <div class="flex items-center gap-2 mb-2">
-                    <span class="material-symbols-outlined text-red-500" style="font-size:18px">
-                        warning
-                    </span>
+                    <span class="material-symbols-outlined text-red-500" style="font-size:18px">warning</span>
                     <span class="font-semibold">Please fix the following errors:</span>
                 </div>
-
                 <ul class="list-disc ml-6 space-y-1">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
@@ -77,93 +72,62 @@
                 </ul>
             </div>
         @endif
-        @csrf
 
         <input type="hidden" name="created_by" value="{{ auth()->id() }}">
 
-        {{-- OPTIONAL --}}
-        {{-- <input type="hidden" name="company_id" value="{{ $company->id }}"> --}}
-
         <div class="grid grid-cols-1 xl:grid-cols-3 gap-5">
 
-            {{-- LEFT COLUMN --}}
+            {{-- ── LEFT COLUMN ── --}}
             <div class="xl:col-span-2 space-y-5">
 
                 {{-- BASIC INFORMATION --}}
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
-
                     <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-3">
-
                         <div class="p-2 bg-primary/10 rounded-xl">
-                            <span class="material-symbols-outlined text-primary" style="font-size:18px">
-                                work
-                            </span>
+                            <span class="material-symbols-outlined text-primary" style="font-size:18px">work</span>
                         </div>
-
                         <div>
-                            <h3 class="font-bold text-[14px] text-on-surface">
-                                Basic Information
-                            </h3>
-
-                            <p class="text-[11px] text-text-muted">
-                                Project core details
-                            </p>
+                            <h3 class="font-bold text-[14px] text-on-surface">Basic Information</h3>
+                            <p class="text-[11px] text-text-muted">Project core details</p>
                         </div>
                     </div>
-
                     <div class="p-6 space-y-5">
 
                         {{-- PROJECT NAME --}}
                         <div>
                             <label class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">
-
-                                Project Name
-                                <span class="text-red-500">*</span>
+                                Project Name <span class="text-red-500">*</span>
                             </label>
-
                             <input type="text" name="name" value="{{ old('name') }}"
                                 placeholder="Enter project name" required
-                                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
-
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-[13.5px] text-on-surface placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary focus:bg-white transition-all">
                             @error('name')
-                                <p class="text-red-500 text-[11px] mt-1">
-                                    {{ $message }}
-                                </p>
+                                <p class="text-red-500 text-[11px] mt-1">{{ $message }}</p>
                             @enderror
                         </div>
 
                         {{-- PROJECT CODE --}}
                         <div>
                             <label class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">
-
                                 Project Code
                             </label>
-
                             <input type="text" name="project_code" value="{{ old('project_code') }}"
                                 placeholder="PRJ-001"
-                                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
-
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-[13.5px] text-on-surface placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary focus:bg-white transition-all">
                             @error('project_code')
-                                <p class="text-red-500 text-[11px] mt-1">
-                                    {{ $message }}
-                                </p>
+                                <p class="text-red-500 text-[11px] mt-1">{{ $message }}</p>
                             @enderror
                         </div>
 
                         {{-- DESCRIPTION --}}
                         <div>
                             <label class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">
-
                                 Description
                             </label>
-
                             <textarea name="description" rows="3" placeholder="Project description..."
-                                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 resize-none">{{ old('description') }}</textarea>
-
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-[13.5px] text-on-surface placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary focus:bg-white transition-all resize-none">{{ old('description') }}</textarea>
                             @error('description')
-                                <p class="text-red-500 text-[11px] mt-1">
-                                    {{ $message }}
-                                </p>
+                                <p class="text-red-500 text-[11px] mt-1">{{ $message }}</p>
                             @enderror
                         </div>
 
@@ -172,287 +136,283 @@
 
                 {{-- LOCATION --}}
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
-
                     <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-3">
-
                         <div class="p-2 bg-blue-50 rounded-xl">
-                            <span class="material-symbols-outlined text-blue-500" style="font-size:18px">
-                                location_on
-                            </span>
+                            <span class="material-symbols-outlined text-blue-500" style="font-size:18px">location_on</span>
                         </div>
-
                         <div>
-                            <h3 class="font-bold text-[14px] text-on-surface">
-                                Location Information
-                            </h3>
-
-                            <p class="text-[11px] text-text-muted">
-                                Project location details
-                            </p>
+                            <h3 class="font-bold text-[14px] text-on-surface">Location Information</h3>
+                            <p class="text-[11px] text-text-muted">Project location details</p>
                         </div>
                     </div>
-
                     <div class="p-6 space-y-5">
 
                         {{-- LAT LNG --}}
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-
                             <div>
-                                <label class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">
-
-                                    Latitude
-                                </label>
-
+                                <label
+                                    class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">Latitude</label>
                                 <input type="number" name="lat" value="{{ old('lat') }}" placeholder="Latitude"
-                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
+                                    step="any"
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-[13.5px] text-on-surface placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary focus:bg-white transition-all">
                             </div>
-
                             <div>
-                                <label class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">
-
-                                    Longitude
-                                </label>
-
+                                <label
+                                    class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">Longitude</label>
                                 <input type="number" name="lng" value="{{ old('lng') }}" placeholder="Longitude"
-                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
+                                    step="any"
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-[13.5px] text-on-surface placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary focus:bg-white transition-all">
                             </div>
-
                         </div>
 
                         {{-- ADDRESS 1 --}}
                         <div>
-                            <label class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">
-
-                                Address Line 1
-                            </label>
-
+                            <label class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">Address
+                                Line 1</label>
                             <input type="text" name="address_1" value="{{ old('address_1') }}"
                                 placeholder="Street address"
-                                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-[13.5px] text-on-surface placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary focus:bg-white transition-all">
                         </div>
 
                         {{-- ADDRESS 2 --}}
                         <div>
                             <label class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">
-
                                 Address Line 2
+                                <span class="normal-case font-normal text-slate-400 ml-1">(optional)</span>
                             </label>
-
                             <input type="text" name="address_2" value="{{ old('address_2') }}"
                                 placeholder="Apartment, suite, floor..."
-                                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-[13.5px] text-on-surface placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary focus:bg-white transition-all">
                         </div>
+
+                        {{-- COUNTRY + CITY --}}
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <select name="country_id" id="country-dropdown"
-                                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
-                                <option value="">Select Country</option>
-                                @foreach ($countries as $country)
-                                    <option value="{{ $country->id }}"
-                                        {{ old('country_id') == $country->id ? 'selected' : '' }}>
-                                        {{ $country->name }}
-                                    </option>
-                                @endforeach
-                            </select>
-
-                            {{-- CITY --}}
-                            <select name="city_id" id="city-dropdown"
-                                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
-                                <option value="">Select City</option>
-                                @foreach ($cities as $city)
-                                    <option value="{{ $city->id }}"
-                                        {{ old('city_id') == $city->id ? 'selected' : '' }}>
-                                        {{ $city->name }}
-                                    </option>
-                                @endforeach
-                            </select>
-
+                            <div>
+                                <label
+                                    class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">Country</label>
+                                <select name="country_id" id="country-dropdown"
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-[13.5px] text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all">
+                                    <option value="">Select Country</option>
+                                    @foreach ($countries as $country)
+                                        <option value="{{ $country->id }}"
+                                            {{ old('country_id') == $country->id ? 'selected' : '' }}>
+                                            {{ $country->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                @error('country_id')
+                                    <p class="text-red-500 text-[11px] mt-1">{{ $message }}</p>
+                                @enderror
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">City</label>
+                                <select name="city_id" id="city-dropdown"
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-[13.5px] text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all">
+                                    <option value="">Select City</option>
+                                    @foreach ($cities as $city)
+                                        <option value="{{ $city->id }}"
+                                            {{ old('city_id') == $city->id ? 'selected' : '' }}>
+                                            {{ $city->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                @error('city_id')
+                                    <p class="text-red-500 text-[11px] mt-1">{{ $message }}</p>
+                                @enderror
+                            </div>
                         </div>
+
                     </div>
-
-
                 </div>
 
+                {{-- DATES / ALERTS / FTP --}}
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
-                    {{-- DATES --}}
-                    <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
 
-                        <div class="px-6 py-4 border-b border-slate-100">
-                            <h3 class="font-bold text-[14px]">
-                                Project Dates
-                            </h3>
+                    {{-- Project Dates --}}
+                    <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-3">
+                        <div class="p-2 bg-purple-50 rounded-xl">
+                            <span class="material-symbols-outlined text-purple-500"
+                                style="font-size:18px">calendar_month</span>
                         </div>
-
-                        <div class="p-6">
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-
-                                <div>
-                                    <label
-                                        class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">
-
-                                        Start Date
-                                    </label>
-
-                                    <input type="date" name="start_date" value="{{ old('start_date') }}"
-                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
-                                </div>
-
-                                <div>
-                                    <label
-                                        class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">
-
-                                        End Date
-                                    </label>
-
-                                    <input type="date" name="end_date" value="{{ old('end_date') }}"
-                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
-                                </div>
-
-                            </div>
-
+                        <div>
+                            <h3 class="font-bold text-[14px] text-on-surface">Project Dates & Settings</h3>
+                            <p class="text-[11px] text-text-muted">Timeline, alerts and FTP configuration</p>
                         </div>
                     </div>
 
+                    <div class="p-6 space-y-5">
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 border-0">
-                        {{-- ALERT EMAIL --}}
-                        <div class="bg-white  overflow-hidden">
-
-                            <div class="p-6">
-
-                                <label class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">
-
-                                    Alerts Email
-                                </label>
-
-                                <input type="email" name="alerts_email" value="{{ old('alerts_email') }}"
-                                    placeholder="alerts@example.com"
-                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
-
+                        {{-- START + END DATE --}}
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label
+                                    class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">Start
+                                    Date</label>
+                                <input type="date" name="start_date" value="{{ old('start_date') }}"
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-[13.5px] text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary focus:bg-white transition-all">
+                                @error('start_date')
+                                    <p class="text-red-500 text-[11px] mt-1">{{ $message }}</p>
+                                @enderror
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">End
+                                    Date</label>
+                                <input type="date" name="end_date" value="{{ old('end_date') }}"
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-[13.5px] text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary focus:bg-white transition-all">
+                                @error('end_date')
+                                    <p class="text-red-500 text-[11px] mt-1">{{ $message }}</p>
+                                @enderror
                             </div>
                         </div>
-                        <div class="bg-white overflow-hidden">
 
-                            <div class="p-6">
-
-                                <label class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">
-
-                                    Send Alert after(mins)
-                                </label>
-
-                                <input type="email" name="notify_after" value="{{ old('notify_after') }}"
-                                    placeholder="10"
-                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
-
+                        {{-- ALERTS EMAIL + NOTIFY AFTER --}}
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label
+                                    class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">Alerts
+                                    Email</label>
+                                <div class="relative">
+                                    <span
+                                        class="absolute left-3.5 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400"
+                                        style="font-size:16px">mail</span>
+                                    <input type="email" name="alerts_email" value="{{ old('alerts_email') }}"
+                                        placeholder="alerts@example.com"
+                                        class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-[13.5px] text-on-surface placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary focus:bg-white transition-all">
+                                </div>
+                                @error('alerts_email')
+                                    <p class="text-red-500 text-[11px] mt-1">{{ $message }}</p>
+                                @enderror
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">Send
+                                    Alert After (mins)</label>
+                                <div class="relative">
+                                    <span
+                                        class="absolute left-3.5 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400"
+                                        style="font-size:16px">timer</span>
+                                    <input type="number" name="notify_after" value="{{ old('notify_after') }}"
+                                        placeholder="10" min="1"
+                                        class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-[13.5px] text-on-surface placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary focus:bg-white transition-all">
+                                </div>
+                                @error('notify_after')
+                                    <p class="text-red-500 text-[11px] mt-1">{{ $message }}</p>
+                                @enderror
                             </div>
                         </div>
-                    </div>
 
-                    {{-- FTP --}}
-                    <div class="bg-white overflow-hidden">
-
-                        <div class="p-6">
-
-                            <label class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">
-
-                                FTP Folder
-                            </label>
-
-                            <input type="text" name="ftp_folder" value="{{ old('ftp_folder') }}"
-                                placeholder="/project-folder/"
-                                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
-
+                        {{-- FTP FOLDER --}}
+                        <div>
+                            <label class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">FTP
+                                Folder</label>
+                            <div class="relative">
+                                <span
+                                    class="absolute left-3.5 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400"
+                                    style="font-size:16px">folder</span>
+                                <input type="text" name="ftp_folder" value="{{ old('ftp_folder') }}"
+                                    placeholder="/project-folder/"
+                                    class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-[13.5px] text-on-surface placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary focus:bg-white transition-all">
+                            </div>
+                            @error('ftp_folder')
+                                <p class="text-red-500 text-[11px] mt-1">{{ $message }}</p>
+                            @enderror
                         </div>
+
                     </div>
                 </div>
-                {{-- RIGHT COLUMN --}}
-                <div class="space-y-5">
 
-                    {{-- PRIORITY --}}
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+            </div>{{-- ── END LEFT COLUMN ── --}}
 
-                        <div class="p-6">
+            {{-- ── RIGHT COLUMN ── --}}
+            <div class="xl:col-span-1 space-y-5">
 
-                            <label class="block text-[12px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">
-
-                                Priority
-                            </label>
-
-                            <select name="priority"
-                                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
-
-                                <option value="low">Low</option>
-                                <option value="medium" selected>Medium</option>
-                                <option value="high">High</option>
-
-                            </select>
-
+                {{-- PRIORITY --}}
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                    <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-3">
+                        <div class="p-2 bg-orange-50 rounded-xl">
+                            <span class="material-symbols-outlined text-orange-500" style="font-size:18px">flag</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-[14px] text-on-surface">Priority</h3>
+                            <p class="text-[11px] text-text-muted">Set project urgency level</p>
                         </div>
                     </div>
-
-                    {{-- STATUS --}}
-                    {{-- STATUS --}}
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
-
-                        <div class="px-6 py-4 border-b border-slate-100">
-                            <h3 class="font-bold text-[14px]">
-                                Status
-                            </h3>
-                        </div>
-
-                        <div class="p-6 space-y-3">
-
-                            <label class="flex items-center gap-3">
-                                <input type="radio" name="status" value="active" checked>
-                                <span>Active</span>
+                    <div class="p-6 space-y-2">
+                        @foreach ([
+            'low' => ['Low', 'bg-secondary/10 text-secondary', 'bg-secondary'],
+            'medium' => ['Medium', 'bg-status-upcoming/10 text-status-upcoming', 'bg-status-upcoming'],
+            'high' => ['High', 'bg-status-pending/10 text-status-pending', 'bg-status-pending'],
+            'urgent' => ['Urgent', 'bg-status-cancelled/10 text-status-cancelled', 'bg-status-cancelled'],
+        ] as $val => [$label, $badge, $dot])
+                            <label
+                                class="flex items-center gap-3 p-2.5 rounded-xl border-2 cursor-pointer transition-all
+                            {{ old('priority', 'medium') == $val ? 'border-primary bg-primary/5' : 'border-slate-200 hover:border-slate-300' }}">
+                                <input type="radio" name="priority" value="{{ $val }}"
+                                    {{ old('priority', 'medium') == $val ? 'checked' : '' }}
+                                    class="accent-primary w-4 h-4">
+                                <span
+                                    class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase {{ $badge }}">
+                                    <span class="w-1.5 h-1.5 rounded-full {{ $dot }}"></span>
+                                    {{ $label }}
+                                </span>
                             </label>
-
-                            <label class="flex items-center gap-3">
-                                <input type="radio" name="status" value="inactive">
-                                <span>Inactive</span>
-                            </label>
-
-                            <label class="flex items-center gap-3">
-                                <input type="radio" name="status" value="planning">
-                                <span>Planning</span>
-                            </label>
-
-                            <label class="flex items-center gap-3">
-                                <input type="radio" name="status" value="on_hold">
-                                <span>On Hold</span>
-                            </label>
-
-                            <label class="flex items-center gap-3">
-                                <input type="radio" name="status" value="completed">
-                                <span>Completed</span>
-                            </label>
-
-                            <label class="flex items-center gap-3">
-                                <input type="radio" name="status" value="cancelled">
-                                <span>Cancelled</span>
-                            </label>
-
-                        </div>
+                        @endforeach
                     </div>
-
-                    {{-- SUBMIT --}}
-                    <div class="space-y-3">
-
-                        <button type="submit"
-                            class="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl bg-[#536c77] hover:bg-[#3a4f58] text-white font-bold text-[13.5px]">
-
-                            <span class="material-symbols-outlined" style="font-size:18px">
-                                add
-                            </span>
-
-                            Create Project
-                        </button>
-
-                    </div>
-
                 </div>
 
-            </div>
+                {{-- STATUS --}}
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                    <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-3">
+                        <div class="p-2 bg-green-50 rounded-xl">
+                            <span class="material-symbols-outlined text-green-500" style="font-size:18px">toggle_on</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-[14px] text-on-surface">Status</h3>
+                            <p class="text-[11px] text-text-muted">Current project state</p>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-2">
+                        @foreach ([
+            'active' => ['Active', 'bg-status-completed/10 text-status-completed', 'bg-status-completed'],
+            'planning' => ['Planning', 'bg-status-upcoming/10 text-status-upcoming', 'bg-status-upcoming'],
+            'on_hold' => ['On Hold', 'bg-status-pending/10 text-status-pending', 'bg-status-pending'],
+            'completed' => ['Completed', 'bg-primary/10 text-primary', 'bg-primary'],
+            'cancelled' => ['Cancelled', 'bg-status-cancelled/10 text-status-cancelled', 'bg-status-cancelled'],
+        ] as $val => [$label, $badge, $dot])
+                            <label
+                                class="flex items-center gap-3 p-2.5 rounded-xl border-2 cursor-pointer transition-all
+                            {{ old('status', 'active') == $val ? 'border-primary bg-primary/5' : 'border-slate-200 hover:border-slate-300' }}">
+                                <input type="radio" name="status" value="{{ $val }}"
+                                    {{ old('status', 'active') == $val ? 'checked' : '' }} class="accent-primary w-4 h-4">
+                                <span
+                                    class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase {{ $badge }}">
+                                    <span class="w-1.5 h-1.5 rounded-full {{ $dot }}"></span>
+                                    {{ $label }}
+                                </span>
+                            </label>
+                        @endforeach
+                    </div>
+                </div>
+
+                {{-- SUBMIT --}}
+                <div class="space-y-3">
+                    <button type="submit"
+                        class="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl bg-[#536c77] hover:bg-[#3a4f58] text-white font-bold text-[13.5px] transition-all duration-200 active:scale-[0.98] shadow-sm hover:shadow-md">
+                        <span class="material-symbols-outlined" style="font-size:18px">add</span>
+                        Create Project
+                    </button>
+                    <a href="{{ route('company.projects.index') }}"
+                        class="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl border border-slate-200 text-slate-600 font-semibold text-[13px] hover:bg-slate-50 transition-all duration-200 active:scale-[0.98]">
+                        <span class="material-symbols-outlined" style="font-size:16px">cancel</span>
+                        Cancel
+                    </a>
+                </div>
+
+            </div>{{-- ── END RIGHT COLUMN ── --}}
+
+        </div>{{-- ── END GRID ── --}}
 
     </form>
 

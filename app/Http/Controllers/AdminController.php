@@ -240,13 +240,13 @@ class AdminController extends Controller
 
             $company = Company::create($validated);
 
+
             $user = User::create([
                 'name' => $validated['name'],
                 'email' => $validated['email'] ?? null,
                 'password' => Hash::make('12345678'),
                 'company_id' => $company->id,
             ]);
-
             Log::info('Company created', [
                 'user' => $user,
                 'company' => $company

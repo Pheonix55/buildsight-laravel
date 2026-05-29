@@ -20,11 +20,24 @@
     </div>
 
     <form action="{{ route('admin.company.store') }}" method="POST" enctype="multipart/form-data" id="create-company-form">
+
+        @if ($errors->any())
+            <div class="mb-5 p-4 rounded-xl bg-red-50 border border-red-200 flex items-start gap-3">
+                <span class="material-symbols-outlined text-red-500 mt-0.5" style="font-size:18px">error</span>
+                <div>
+                    <p class="text-[13px] font-semibold text-red-700">Please fix the following errors:</p>
+                    <ul class="mt-1 space-y-0.5">
+                        @foreach ($errors->all() as $error)
+                            <li class="text-[12px] text-red-600">• {{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            </div>
+        @endif
         @csrf
 
         <div class="grid grid-cols-1 xl:grid-cols-3 gap-5">
 
-            {{-- ── LEFT COLUMN (main fields) ── --}}
             <div class="xl:col-span-2 space-y-5">
 
                 {{-- Basic Information --}}
@@ -150,7 +163,8 @@
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
                     <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-3">
                         <div class="p-2 bg-blue-50 rounded-xl">
-                            <span class="material-symbols-outlined text-blue-500" style="font-size:18px">location_on</span>
+                            <span class="material-symbols-outlined text-blue-500"
+                                style="font-size:18px">location_on</span>
                         </div>
                         <div>
                             <h3 class="font-bold text-[14px] text-on-surface">Address</h3>
@@ -332,8 +346,7 @@
 
             </div>
 
-            {{-- ── RIGHT COLUMN (logo + status + actions) ── --}}
-            <div class="space-y-5">
+            <div class="space-y-5 xl:col-span-1">
 
                 {{-- Logo Upload --}}
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">

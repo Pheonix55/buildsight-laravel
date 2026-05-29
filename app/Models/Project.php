@@ -65,6 +65,14 @@ class Project extends Model
         return $this->hasOne(Agent::class);
     }
 
+    public function country()
+    {
+        return $this->belongsTo(Country::class);
+    }
+    public function city()
+    {
+        return $this->belongsTo(City::class);
+    }
     protected $casts = [
         'start_date' => 'date',
         'end_date' => 'date',

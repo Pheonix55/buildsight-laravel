@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Jobs\SendCameraOfflineAlert;
 use App\Models\Agent;
 use App\Models\Camera;
 use App\Models\CameraStatus;
@@ -176,13 +177,19 @@ class AgentController extends Controller
                 'last_seen_at' => now(),
             ]);
 
-            if ($prev === 'online' && $newStatus === 'offline')
+            if ($prev === 'online' && $newStatus === 'offline') {
                 Log::warning("OFFLINE: [{$agent->project->name}] {$camera->name}");
-            // SendCameraOfflineAlert::dispatch($camera);
 
-            if ($prev === 'offline' && $newStatus === 'online')
+                $notifyAfter = $agent->project->notify_after ?? 5; // fallback 5 mins
+
+                SendCameraOfflineAlert::dispatch($camera->id, $agent->project_id)
+                    ->delay(now()->addMinutes($notifyAfter));
+            }
+
+            if ($prev === 'offline' && $newStatus === 'online') {
                 Log::info("ONLINE: [{$agent->project->name}] {$camera->name} recovered");
-            // SendCameraOnlineAlert::dispatch($camera);
+                // Optional: send recovery email here too
+            }
 
             $updated++;
         }
