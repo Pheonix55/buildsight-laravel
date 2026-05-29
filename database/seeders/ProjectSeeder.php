@@ -15,26 +15,26 @@ class ProjectSeeder extends Seeder
         $creator = User::where('email', 'admin@system.com')->first();
 
         $projectNames = [
-            'King Salman Park Phase 1',
-            'Downtown Tower Complex',
-            'Jeddah Waterfront Development',
-            'Al Nakheel Residential District',
-            'Smart City Infrastructure',
-            'Northern Ring Road Extension',
-            'Industrial City Zone C',
-            'Luxury Mall Expansion',
-            'Solar Farm Site Alpha',
-            'Logistics Hub – East',
-            'University Campus Block B',
-            'Coastal Highway Bridge',
-            'Data Center Facility',
-            'Airport Terminal 4',
-            'Metro Line Extension',
-            'Sports Arena Development',
-            'Heritage District Renovation',
-            'Desalination Plant Upgrade',
-            'Residential Tower 22',
-            'Green Energy Park',
+            'testing King Salman Park Phase 1',
+            'testing Downtown Tower Complex',
+            'testing Jeddah Waterfront Development',
+            'testing Al Nakheel Residential District',
+            'testing Smart City Infrastructure',
+            'testing Northern Ring Road Extension',
+            'testing Industrial City Zone C',
+            'testing Luxury Mall Expansion',
+            'testing Solar Farm Site Alpha',
+            'testing Logistics Hub – East',
+            'testing University Campus Block B',
+            'testing Coastal Highway Bridge',
+            'testing Data Center Facility',
+            'testing Airport Terminal 4',
+            'testing Metro Line Extension',
+            'testing Sports Arena Development',
+            'testing Heritage District Renovation',
+            'testing Desalination Plant Upgrade',
+            'testing Residential Tower 22',
+            'testing Green Energy Park',
         ];
 
         foreach ($projectNames as $i => $name) {
@@ -43,7 +43,8 @@ class ProjectSeeder extends Seeder
             $endDate = fake()->dateTimeBetween('+1 month', '+2 years');
 
             Project::create([
-                'company_id' => $company->id,
+                'company_id' => 11,
+                // 'company_id' => $company->id,
                 'name' => $name,
                 'project_code' => strtoupper(fake()->bothify('PRJ-####')),
                 'description' => fake()->paragraph(2),

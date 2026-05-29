@@ -1,4 +1,5 @@
 <?php
+use App\Models\Company;
 use App\Models\City;
 use Illuminate\Support\Facades\Storage;
 
@@ -203,6 +204,7 @@ Route::
     ->group(function () {
         Route::get('/company', [AdminController::class, 'datablesCompany'])->name('company');
         Route::get('/project', [AdminController::class, 'datablesProject'])->name('project');
+        Route::get('/company/project', [CompanyController::class, 'datablesProject'])->name('company.project');
 
     });
 
