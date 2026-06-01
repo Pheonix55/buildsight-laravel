@@ -31,7 +31,7 @@
         {{-- ID --}}
         <div>
             <p class="text-sm text-text-muted">ID</p>
-            <p class="font-semibold text-on-surface">#{{ $country->id }}</p>
+            <p class="font-semibold text-on-surface">{{ $country->id }}</p>
         </div>
 
         {{-- NAME --}}
