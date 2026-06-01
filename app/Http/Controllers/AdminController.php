@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Log;
 use Spatie\Permission\Models\Role;
 use Yajra\DataTables\Facades\DataTables;
 
+use Carbon\Carbon;
 class AdminController extends Controller
 {
     /*
@@ -32,6 +33,7 @@ class AdminController extends Controller
             'totalCameras',
             'totalProjects',
             'totalCompanies',
+
 
         ));
     }
@@ -200,6 +202,7 @@ class AdminController extends Controller
             'totalCompanies' => $totalCompanies,
             'totalProjects' => $totalProjects,
             'totalCameras' => $totalCameras,
+
         ]);
     }
 
