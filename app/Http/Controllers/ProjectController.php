@@ -20,9 +20,10 @@ class ProjectController extends Controller
 
     public function index()
     {
-        $projects = Project::where('company_id', $this->companyId())
-            ->latest()
-            ->paginate(10);
+       $projects = Project::with(['country', 'city'])
+    ->where('company_id', $this->companyId())
+    ->latest()
+    ->paginate(10);
 
         return view('company.projects.index', compact('projects'));
     }
