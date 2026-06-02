@@ -25,9 +25,9 @@ Route::middleware(['auth', 'role:super_admin'])
         Route::get('/dashboard', [AdminController::class, 'index'])
             ->name('dashboard');
 
-        // Route::get('/company', [AdminController::class, 'companydasboard'])
-        //     ->name('company.index');
-    
+         Route::get('/company', [AdminController::class, 'companydasboard'])
+             ->name('company.index');
+
         Route::get('/company/create', [CompanyController::class, 'createCompany'])
             ->name('company.create');
         Route::post('/company', [AdminController::class, 'storeCompany'])

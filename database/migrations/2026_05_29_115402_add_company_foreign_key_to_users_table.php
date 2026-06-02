@@ -1,3 +1,9 @@
+use App\Models\Project;
+use App\Models\Camera;
+use App\Models\Company;
+use App\Models\Country;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 <?php
 
 use Illuminate\Database\Migrations\Migration;

@@ -117,22 +117,48 @@
                              class="w-full px-4 py-2.5 rounded-xl border border-secondary-container bg-surface-container-low text-[13.5px] text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary focus:bg-surface-white transition-all placeholder:text-text-muted" />
                      </div>
 
-                     <div>
-                         <label
-                             class="block text-[11px] font-bold text-text-muted uppercase tracking-wide mb-1.5">Country</label>
-                         <input type="text" name="country" value="{{ old('country', $project?->country ?? '') }}"
-                             placeholder="e.g. United States"
-                             class="w-full px-4 py-2.5 rounded-xl border border-secondary-container bg-surface-container-low text-[13.5px] text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary focus:bg-surface-white transition-all placeholder:text-text-muted" />
-                     </div>
+                    <div>
+    <label class="block text-[11px] font-bold text-text-muted uppercase tracking-wide mb-1.5">
+        Country
+    </label>
 
-                     <div>
-                         <label class="block text-[11px] font-bold text-text-muted uppercase tracking-wide mb-1.5">State
-                             / Province</label>
-                         <input type="text" name="state_province"
-                             value="{{ old('state_province', $project?->state_province ?? '') }}"
-                             placeholder="e.g. California"
-                             class="w-full px-4 py-2.5 rounded-xl border border-secondary-container bg-surface-container-low text-[13.5px] text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary focus:bg-surface-white transition-all placeholder:text-text-muted" />
-                     </div>
+    <select name="country_id"
+        class="w-full px-4 py-2.5 rounded-xl border border-secondary-container bg-surface-container-low
+        text-[13.5px] text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/25
+        focus:border-primary focus:bg-surface-white transition-all">
+
+        <option value="">Select Country</option>
+
+        @foreach ($countries as $country)
+            <option value="{{ $country->id }}"
+                {{ old('country_id', $project?->country_id ?? '') == $country->id ? 'selected' : '' }}>
+                {{ $country->name }}
+            </option>
+        @endforeach
+
+    </select>
+</div>
+<div>
+    <label class="block text-[11px] font-bold text-text-muted uppercase tracking-wide mb-1.5">
+        City
+    </label>
+
+    <select name="city_id"
+        class="w-full px-4 py-2.5 rounded-xl border border-secondary-container bg-surface-container-low
+        text-[13.5px] text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/25
+        focus:border-primary focus:bg-surface-white transition-all">
+
+        <option value="">Select City</option>
+
+        @foreach ($cities as $city)
+            <option value="{{ $city->id }}"
+                {{ old('city_id', $project?->city_id ?? '') == $city->id ? 'selected' : '' }}>
+                {{ $city->name }}
+            </option>
+        @endforeach
+
+    </select>
+</div>
 
                      <div>
                          <label
@@ -270,6 +296,55 @@
                  {{ $isEdit ? 'Save Changes' : 'Create Project' }}
              </button>
 
+
+{{-- Dynamic City Filter --}}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const countrySelect = document.querySelector('select[name="country_id"]');
+    const citySelect    = document.querySelector('select[name="city_id"]');
+    const selectedCityId = "{{ old('city_id', $project?->city_id ?? '') }}";
+
+    countrySelect.addEventListener('change', function () {
+        fetchCities(this.value, null);
+    });
+
+    function fetchCities(countryId, preselectCityId) {
+        citySelect.innerHTML = '<option value="">Loading...</option>';
+        citySelect.disabled = true;
+
+        if (!countryId) {
+            citySelect.innerHTML = '<option value="">Select City</option>';
+            citySelect.disabled = false;
+            return;
+        }
+
+        fetch(`/api/cities/${countryId}`)
+            .then(res => res.json())
+            .then(cities => {
+                citySelect.innerHTML = '<option value="">Select City</option>';
+                cities.forEach(city => {
+                    const opt = document.createElement('option');
+                    opt.value = city.id;
+                    opt.textContent = city.name;
+                    if (String(city.id) === String(preselectCityId)) {
+                        opt.selected = true;
+                    }
+                    citySelect.appendChild(opt);
+                });
+                citySelect.disabled = false;
+            })
+            .catch(() => {
+                citySelect.innerHTML = '<option value="">Error loading cities</option>';
+                citySelect.disabled = false;
+            });
+    }
+
+    // Edit page par already selected country ke liye cities load karo
+    if (countrySelect.value) {
+        fetchCities(countrySelect.value, selectedCityId);
+    }
+});
+</script>
          </div>
 
      </div>

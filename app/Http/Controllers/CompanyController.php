@@ -9,7 +9,7 @@ use App\Models\Camera;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Yajra\DataTables\DataTables;
+use Yajra\DataTables\Facades\DataTables;
 
 class CompanyController extends Controller
 {
@@ -110,6 +110,8 @@ class CompanyController extends Controller
             ['label' => 'Offline', 'value' => $camerasOffline, 'color' => '#f87171'],  // light red
             ['label' => 'Never Seen', 'value' => $camerasNeverSeen, 'color' => '#cbd5e1'],  // slate
         ];
+
+        $totalCompanies = Company::count();
         return view('company.dashbaord', compact(
             'projects',
             'totalProjects',
@@ -119,7 +121,8 @@ class CompanyController extends Controller
             'chartData',
             'trendData',
             'cameraHealth',
-            'camerasNeverSeen'
+            'camerasNeverSeen',
+            'totalCompanies'
         ));
     }
 
@@ -150,6 +153,7 @@ class CompanyController extends Controller
         return redirect()->back()->with('success', 'Company created successfully');
     }
 
+    
 
     public function datablesProject(Request $request)
     {
@@ -243,4 +247,45 @@ class CompanyController extends Controller
             ->rawColumns(['project_info', 'code', 'location', 'status_badge', 'priority_badge', 'actions'])
             ->make(true);
     }
+
+   public function datatableCompany(Request $request)
+{
+    $query = Company::query();
+
+    return DataTables::of($query)
+
+        // Global search fix (MOST IMPORTANT)
+        ->filter(function ($query) use ($request) {
+
+            if ($request->has('search') && $request->search['value']) {
+
+                $keyword = $request->search['value'];
+
+                $query->where(function ($q) use ($keyword) {
+
+                    $q->where('name', 'like', "%{$keyword}%")
+                      ->orWhere('email', 'like', "%{$keyword}%")
+                      ->orWhere('phone', 'like', "%{$keyword}%")
+                      ->orWhere('mobile', 'like', "%{$keyword}%")
+                      ->orWhere('website', 'like', "%{$keyword}%")
+                      ->orWhere('address_1', 'like', "%{$keyword}%")
+                      ->orWhere('address_2', 'like', "%{$keyword}%")
+                      ->orWhere('status', 'like', "%{$keyword}%")
+                      ->orWhere('id', 'like', "%{$keyword}%");
+                });
+            }
+        })
+
+        ->addColumn('profile', fn($c) => $c->name)
+        ->addColumn('email', fn($c) => $c->email ?? '-')
+        ->addColumn('phone', fn($c) => $c->phone ?? '-')
+        ->addColumn('status', fn($c) => $c->status ?? 'active')
+
+        ->addColumn('actions', function ($c) {
+            return '<button class="px-2 py-1 bg-blue-500 text-white rounded">Edit</button>';
+        })
+
+        ->rawColumns(['actions'])
+        ->make(true);
+}
 }

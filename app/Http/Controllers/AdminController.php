@@ -13,7 +13,6 @@ use Illuminate\Support\Facades\Log;
 use Spatie\Permission\Models\Role;
 use Yajra\DataTables\Facades\DataTables;
 
-use Carbon\Carbon;
 class AdminController extends Controller
 {
     /*
@@ -33,7 +32,6 @@ class AdminController extends Controller
             'totalCameras',
             'totalProjects',
             'totalCompanies',
-
 
         ));
     }
@@ -196,13 +194,12 @@ class AdminController extends Controller
         $totalCompanies = Company::count();
         $totalProjects = Project::count();
         $totalCameras = Camera::count();
-
+        // dd($companies);
         return view('admin.company.index', [
             'companies' => $companies,
             'totalCompanies' => $totalCompanies,
             'totalProjects' => $totalProjects,
             'totalCameras' => $totalCameras,
-
         ]);
     }
 

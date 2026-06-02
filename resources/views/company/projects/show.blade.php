@@ -1,3 +1,6 @@
+
+
+
 @extends('layouts.app')
 @section('title', $project->name)
 
@@ -184,12 +187,13 @@
                         Location
                     </h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
+
+                        
                         @foreach ([['Address Line 1', $project->address_1],
                          ['Address Line 2', $project->address_2],
-                          ['Country', $project->country?->name],
-                            ['City', $project->city?->name], 
+                          ['Country', optional($project->country)->name ?? '—'],
+                          ['City', optional($project->city)->name ?? '—'],
                            ['State / Province', $project->state_province],
-                            ['Postal Code', $project->postal_code],
                              ['Latitude', $project->lat],
                               ['Longitude', $project->lng]] as [$label, $value])
                             @if ($value)
@@ -567,7 +571,7 @@
 
                     <button type="submit"
                         class="w-1/2 py-2 rounded-xl bg-primary text-white font-semibold hover:bg-primary/90 transition">
-                        Save Camera
+                        Save Cameras
                     </button>
                 </div>
 
