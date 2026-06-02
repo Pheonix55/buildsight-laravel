@@ -110,7 +110,7 @@ class CompanyController extends Controller
             ['label' => 'Offline', 'value' => $camerasOffline, 'color' => '#f87171'],  // light red
             ['label' => 'Never Seen', 'value' => $camerasNeverSeen, 'color' => '#cbd5e1'],  // slate
         ];
-        return view('admin.company.index', compact(
+        return view('company.dashbaord', compact(
             'projects',
             'totalProjects',
             'totalCameras',
