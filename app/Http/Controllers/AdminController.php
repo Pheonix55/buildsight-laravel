@@ -42,7 +42,7 @@ class AdminController extends Controller
         return DataTables::of($companies)
             ->addColumn('profile', function ($company) {
                 $logo = $company->logo
-                    ? '<img src="' . asset('storage/' . $company->logo) . '" class="w-8 h-8 rounded-full object-cover shrink-0 ring-1 ring-secondary-container">'
+                    ? '<img src="' . asset('public/' . $company->logo) . '" class="w-8 h-8 rounded-full object-cover shrink-0 ring-1 ring-secondary-container">'
                     : '<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                        <span class="material-symbols-outlined text-primary" style="font-size:16px">business</span>
                    </div>';
