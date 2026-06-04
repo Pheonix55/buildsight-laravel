@@ -93,10 +93,13 @@
                 <div>
                     <h3 class="font-bold text-[15px] text-on-surface">All Companies</h3>
                 </div>
-                <button
-                    class="text-primary text-[12px] font-semibold hover:underline transition-all flex items-center gap-1">
-                    View All <span class="material-symbols-outlined" style="font-size:14px">arrow_forward</span>
-                </button>
+               <a href="{{ route('admin.company.create') }}">
+    <button
+        class="text-primary text-[15px] font-semibold hover:underline transition-all flex items-center gap-1">
+        Create Company 
+        <span class="material-symbols-outlined" style="font-size:14px">arrow_forward</span>
+    </button>
+</a>
             </div>
             <div class="overflow-x-auto">
                 <table class="w-full text-left min-w-[520px]" id="company_table">

@@ -77,6 +77,8 @@
                 <h3 class="font-bold text-[15px] text-on-surface">All Projects</h3>
                 <p class="text-[11px] text-text-muted mt-0.5">{{ $projects->total() }} total projects</p>
             </div>
+
+            
             <div class="flex items-center gap-2">
                 {{-- Search --}}
                 <div class="relative">

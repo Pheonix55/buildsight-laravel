@@ -97,10 +97,7 @@
                     <h3 class="font-bold text-[15px] text-on-surface">All Companies</h3>
                     {{-- <p class="text-[11px] text-text-muted mt-0.5">4 scheduled · 1 cancelled</p> --}}
                 </div>
-                <button
-                    class="text-primary text-[12px] font-semibold hover:underline transition-all flex items-center gap-1">
-                    View All <span class="material-symbols-outlined" style="font-size:14px">arrow_forward</span>
-                </button>
+                
             </div>
             <div class="overflow-x-auto">
                 <table class="w-full text-left min-w-[520px]" id="company_table">
@@ -195,10 +192,7 @@
                     <p class="text-[11px] text-text-muted mt-0.5">Project list</p>
                 </div>
 
-                <button
-                    class="text-primary text-[12px] font-semibold hover:underline transition-all flex items-center gap-1">
-                    View All <span class="material-symbols-outlined" style="font-size:14px">arrow_forward</span>
-                </button>
+               
             </div>
 
             <div class="overflow-x-auto">
