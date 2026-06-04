@@ -16,7 +16,7 @@ class CompanyController extends Controller
     public function index()
     {
         setPermissionsTeamId(session('company_id'));
-        $companyId = session('company_id');
+       $companyId = auth()->user()->company_id;
 
         $totalProjects = Project::where('company_id', $companyId)->count();
 
@@ -157,7 +157,11 @@ class CompanyController extends Controller
 
     public function datablesProject(Request $request)
     {
-        $projects = Project::with(['city', 'country'])->latest();
+        $companyId = auth()->user()->company_id;
+
+$projects = Project::where('company_id', $companyId)
+    ->with(['city', 'country'])
+    ->latest();
 
         return DataTables::of($projects)
             ->addColumn('project_info', function ($project) {
@@ -250,7 +254,11 @@ class CompanyController extends Controller
 
    public function datatableCompany(Request $request)
 {
+    if (auth()->user()->role === 'super_admin') {
     $query = Company::query();
+} else {
+    $query = Company::where('id', auth()->user()->company_id);
+}
 
     return DataTables::of($query)
 
